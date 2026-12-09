@@ -201,6 +201,7 @@
     color: var(--lime-deep);
   }
 
+  .container.empty-mode { grid-template-columns: 1fr !important; max-width: 720px; }
   .container {
     max-width: 1400px;
     margin: 22px auto 36px;
@@ -1231,7 +1232,7 @@
 
 <footer class="page-footer">
   <span>數據來源：課堂預約歷史（Data Source: Class Booking History）</span>
-  <span>本機離線運算 · 所有自訂紀錄與剔選僅存於你的瀏覽器</span>
+  <span>© 2026 製作人：<a href="mailto:pat@patcatchup.com" style="color:inherit; text-decoration:none; font-weight:600;">pat@patcatchup.com</a> · All Rights Reserved · 本機離線運算</span>
 </footer>
 
 <!-- PRINT PDF OPTIONS MODAL -->
@@ -1643,6 +1644,7 @@ function renderAll() {
   document.getElementById("emptyHero").classList.toggle("hidden", hasRecords);
   document.getElementById("dashboardContent").classList.toggle("hidden", !hasRecords);
   document.getElementById("sidebarPanel").classList.toggle("hidden", !hasRecords);
+  document.querySelector(".container").classList.toggle("empty-mode", !hasRecords);
 
   if (!hasRecords) {
     document.getElementById("headerSubtitle").textContent = "數據來源：課堂預約歷史 · 請按右上角「+ 匯入紀錄」貼上紀錄";

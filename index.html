@@ -91,6 +91,91 @@
     height: 4px;
     background: linear-gradient(90deg, #a3e635 0%, #84cc16 32%, #ff7b6b 70%, #ff5a5f 100%);
   }
+
+  /* Collapsible Origin Story Banner */
+  .story-banner-wrap {
+    max-width: 1420px;
+    margin: 16px auto -6px;
+    padding: 0 22px;
+  }
+  body.is-empty .story-banner-wrap { max-width: 720px; }
+  .story-banner {
+    background: var(--surface);
+    border: 1.5px solid rgba(255, 90, 95, 0.28);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    position: relative;
+  }
+  .story-banner::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0; width: 4px;
+    background: linear-gradient(180deg, #84cc16 0%, #ff5a5f 100%);
+  }
+  .story-toggle-btn {
+    width: 100%;
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    padding: 12px 16px 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease;
+  }
+  .story-toggle-btn:hover { background: var(--surface-soft); }
+  .story-toggle-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .story-icon {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: var(--coral-soft); color: var(--coral-deep);
+    display: grid; place-items: center; font-size: 0.95rem; flex-shrink: 0;
+  }
+  .story-title-group { display: flex; flex-direction: column; gap: 1px; }
+  .story-title { font-size: 0.9rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .story-subtitle { font-size: 0.75rem; color: var(--muted); }
+  .story-pill {
+    background: var(--coral-soft);
+    color: var(--coral-deep);
+    border: 1px solid rgba(255, 90, 95, 0.3);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .story-toggle-btn[aria-expanded="true"] .story-pill {
+    background: var(--lime-soft);
+    color: var(--lime-deep);
+    border-color: rgba(132, 204, 22, 0.4);
+  }
+  .story-body {
+    padding: 14px 20px 16px 22px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-soft);
+  }
+  .story-body p {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.8;
+    color: var(--text);
+  }
+  .story-body-foot {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
   .header-inner {
     max-width: 1420px;
     margin: 0 auto;
@@ -204,16 +289,53 @@
 
   /* Reward Stamp Calculator */
   .reward-card { border: 1.5px solid rgba(255, 90, 95, 0.24); }
+  .reward-disclaimer {
+    background: var(--amber-soft);
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    border-left: 3.5px solid var(--amber);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 13px;
+    font-size: 0.81rem;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .reward-disclaimer strong { color: var(--amber); }
   .reward-controls {
-    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    display: flex; flex-direction: column; gap: 10px;
     background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px;
-    padding: 10px 14px; margin-bottom: 14px;
+    padding: 12px 14px; margin-bottom: 14px;
+  }
+  .vip-bonus-panel {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface); border: 1.5px solid rgba(132, 204, 22, 0.45); border-radius: 12px;
+    padding: 10px 13px;
+  }
+  .vip-bonus-head { display: flex; flex-direction: column; gap: 2px; }
+  .vip-bonus-title {
+    font-size: 0.86rem; font-weight: 800; color: var(--text);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .vip-bonus-sub { font-size: 0.74rem; color: var(--muted); }
+  .vip-active-badge {
+    background: var(--lime-soft); color: var(--lime-deep);
+    font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+  }
+  .vip-pill-group { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .vip-pill {
+    border: 1.5px solid var(--border-strong); background: var(--surface-soft); color: var(--text);
+    padding: 7px 14px; border-radius: 999px; font-size: 0.81rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .vip-pill:hover { border-color: var(--coral); color: var(--coral-deep); background: var(--coral-soft); }
+  .vip-pill.active {
+    background: var(--coral); color: #fff; border-color: var(--coral);
+    box-shadow: 0 3px 10px rgba(255, 90, 95, 0.28);
+  }
+  .reward-ctrl-row {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
   }
   .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.82rem; }
-  .ctrl-group select {
-    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
-    border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
-  }
   .reward-summary-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
   @media (max-width: 820px) { .reward-summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .rs-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 13px; padding: 10px 13px; }
@@ -302,12 +424,21 @@
   .m-bar.zero { background: var(--zero-bar); min-height: 3px; }
   .m-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 6px; white-space: nowrap; }
 
-  .insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
   @media (max-width: 820px) { .insights { grid-template-columns: 1fr; } }
-  .insight-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px; font-size: 0.85rem; }
-  .insight-box strong { display: block; margin-bottom: 4px; font-size: 0.84rem; color: var(--text); }
+  .insight-box {
+    background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 16px; font-size: 0.84rem; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  }
+  .insight-box strong { display: block; margin-bottom: 4px; font-size: 0.86rem; color: var(--text); }
   .insight-box.coral-accent { border-left: 3.5px solid var(--coral); }
   .insight-box.lime-accent { border-left: 3.5px solid var(--lime); }
+  .insight-tip {
+    margin-top: 4px; padding-top: 7px; border-top: 1px dashed var(--border-strong);
+    font-size: 0.79rem; color: var(--muted); line-height: 1.48;
+  }
+  .insight-tip b { color: var(--coral-deep); }
+  .insight-box.lime-accent .insight-tip b { color: var(--lime-deep); }
 
   .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 600; white-space: nowrap; }
   .notice-bar {
@@ -385,6 +516,7 @@
     .rs-val { font-size: 11pt !important; }
     .kpi-sub, .rs-sub { font-size: 6.6pt !important; }
 
+    .reward-disclaimer { padding: 4px 8px !important; font-size: 6.4pt !important; line-height: 1.32 !important; margin-bottom: 5px !important; border-radius: 7px !important; background: #fffbeb !important; border-color: #f59e0b !important; }
     .reward-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 5px !important; }
     .tier-card { padding: 5px 7px !important; border-radius: 8px !important; gap: 2px !important; }
     .tier-stamps { font-size: 8pt !important; }
@@ -421,9 +553,10 @@
     .bar-dot { width: 7px !important; height: 7px !important; }
     .bar-track { height: 5px !important; }
 
-    .insights { grid-template-columns: 1fr !important; gap: 4.5px !important; }
-    .insight-box { padding: 5px 8px !important; border-radius: 8px !important; font-size: 7.2pt !important; }
-    .insight-box strong { font-size: 7.2pt !important; margin-bottom: 1px !important; }
+    .insights { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5.5px !important; }
+    .insight-box { padding: 6px 8px !important; border-radius: 8px !important; font-size: 6.9pt !important; gap: 3px !important; }
+    .insight-box strong { font-size: 7.2pt !important; margin-bottom: 1.5px !important; }
+    .insight-tip { margin-top: 2px !important; padding-top: 3px !important; font-size: 6.5pt !important; line-height: 1.3 !important; }
 
     body.print-summary-only #detailedLogCard { display: none !important; }
     body.print-with-log #detailedLogCard { break-before: page; break-inside: auto !important; }
@@ -460,6 +593,28 @@
     </div>
   </div>
 </header>
+
+<div class="story-banner-wrap no-print">
+  <div class="story-banner" id="originStoryBanner">
+    <button type="button" class="story-toggle-btn" id="btnToggleStory" aria-expanded="false" aria-controls="originStoryBody">
+      <div class="story-toggle-left">
+        <span class="story-icon">💬</span>
+        <div class="story-title-group">
+          <span class="story-title">製作初衷：為何建立這個學習紀錄與自助對帳工具？</span>
+          <span class="story-subtitle">Why I Built This Tool · 點擊展開閱讀背後原因</span>
+        </div>
+      </div>
+      <span class="story-pill" id="storyPillText">點此展開閱讀 ▾</span>
+    </button>
+    <div class="story-body hidden" id="originStoryBody">
+      <p>建立這個工具的首要目的，是清晰記錄並看見自己的瑜伽學習歷程。過去核對印花時，雙方一直各執一數，經多次追查並親自核對後，才發現對帳依據是會員看不到的內部出席表，而非網頁的「課堂預約歷史」；加上缺席本身已照扣堂數卻不計印花，條款上無可厚非，卻難免讓人覺得計較到盡。若事件能促使制度改善，對大家也是好事。我並無不滿，只是作為曾月均密集上課、長期大力支持的會員，選擇平靜離開，並留下這套工具助大家掌握自己的紀錄。</p>
+      <div class="story-body-foot">
+        <span>分享給同樣重視透明與個人學習紀錄的瑜伽朋友</span>
+        <button type="button" class="btn-sm" id="btnCloseStory">收起內容 ▴</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="container">
   <aside class="sidebar" id="sidebarPanel">
@@ -626,22 +781,37 @@
           <span class="sub-label">活動期：2026-03-01 至 2026-12-31（每出席 1 堂 = 1 印花，Workshop 除外）</span>
         </h2>
 
+        <div class="reward-disclaimer">
+          <strong>⚠️ 溫馨提示（僅供參考 / For Reference Only）：</strong>本工具數據源自網站「課堂預約歷史」，該紀錄<strong>不會顯示</strong>課堂實際「出席／缺席」狀態，因此計算出的堂數可能與公司／場館的老師點名紀錄有所不同。所有印花及可換領禮物估算<strong>僅供個人參考</strong>，實際合資格堂數及換領資格概以場館官方最終紀錄為準。（如已取得官方出席表，可按頂部「✓ 核對出席」自動對帳。）
+        </div>
+
         <div class="reward-controls no-print">
-          <div class="ctrl-group">
-            <label for="vipTierSelect"><strong>會員加成：</strong></label>
-            <select id="vipTierSelect">
-              <option value="0">一般會員 (+0 印花)</option>
-              <option value="10">VIP (+10 印花)</option>
-              <option value="15">Gold VIP (+15 印花)</option>
-            </select>
-            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin-left:6px;">
-              <input type="checkbox" id="includeUnverifiedStamps" style="accent-color:var(--coral);" />
-              <span>連「僅預約/待核實」一併預估</span>
-            </label>
+          <div class="vip-bonus-panel">
+            <div class="vip-bonus-head">
+              <div class="vip-bonus-title">
+                <span>👑 會員加成 / Membership Bonus</span>
+                <span id="vipActiveBadge" class="vip-active-badge num"></span>
+              </div>
+              <span class="vip-bonus-sub">請按你的會籍點選，額外印花會即時加入可用總印花</span>
+            </div>
+            <div class="vip-pill-group" role="group" aria-label="會員加成選擇">
+              <button type="button" class="vip-pill" data-vip-bonus="0">一般會員 (+0)</button>
+              <button type="button" class="vip-pill" data-vip-bonus="10">VIP (+10 印花)</button>
+              <button type="button" class="vip-pill" data-vip-bonus="15">Gold VIP (+15 印花)</button>
+            </div>
           </div>
-          <div class="ctrl-group">
-            <button class="btn-sm active" id="btnModeMilestone">累計達標進度</button>
-            <button class="btn-sm" id="btnModeCart">扣印花換領組合</button>
+          <div class="reward-ctrl-row">
+            <div class="ctrl-group">
+              <span style="font-weight:700; color:var(--muted);">換領計算模式：</span>
+              <button class="btn-sm active" id="btnModeMilestone">累計達標進度</button>
+              <button class="btn-sm" id="btnModeCart">扣印花換領組合</button>
+            </div>
+            <div class="ctrl-group">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" id="includeUnverifiedStamps" style="accent-color:var(--coral);" />
+                <span>連「僅預約/待核實」一併預估（未核對前作上限參考）</span>
+              </label>
+            </div>
           </div>
         </div>
 
@@ -765,22 +935,29 @@
       <section class="grid-2">
         <div class="card">
           <h2>
-            <span>分店、導師與習慣 / Studios &amp; Habits</span>
+            <span>分店與導師 / Studios &amp; Instructors</span>
             <div class="no-print" style="display:flex; gap:6px;">
               <button class="btn-sm active" id="tabBranch">分店</button>
               <button class="btn-sm" id="tabInstructor">導師</button>
-              <button class="btn-sm" id="tabDow">星期/時段</button>
             </div>
           </h2>
           <div id="secondaryBars" class="bar-list"></div>
         </div>
         <div class="card">
           <h2>
-            <span>自動數據分析 / Insights</span>
-            <span class="sub-label no-print">隨剔選即時更新</span>
+            <span>星期與時段習慣 / Day &amp; Time Habits</span>
+            <span class="sub-label">最常上堂節奏</span>
           </h2>
-          <div id="insightsBox" class="insights"></div>
+          <div id="dayTimeBars" class="bar-list"></div>
         </div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>💡 自動數據分析與練習建議 / Insights &amp; Recommendations</span>
+          <span class="sub-label no-print">隨剔選即時更新 · 包含個人化訓練見解與建議</span>
+        </h2>
+        <div id="insightsBox" class="insights"></div>
       </section>
 
       <section id="detailedLogCard" class="card allow-break">
@@ -1320,7 +1497,11 @@ function renderFilters() {
 }
 
 function renderRewardCalculator() {
-  document.getElementById("vipTierSelect").value = String(rewardState.vipBonus);
+  document.querySelectorAll("[data-vip-bonus]").forEach(btn => {
+    btn.classList.toggle("active", Number(btn.dataset.vipBonus) === rewardState.vipBonus);
+  });
+  const vipLabelMap = { 0: "目前：一般會員 (+0 印花)", 10: "目前：VIP (+10 印花)", 15: "目前：Gold VIP (+15 印花)" };
+  document.getElementById("vipActiveBadge").textContent = vipLabelMap[rewardState.vipBonus] || `目前：+${rewardState.vipBonus} 印花`;
   document.getElementById("includeUnverifiedStamps").checked = rewardState.includeUnverified;
   document.getElementById("btnModeMilestone").classList.toggle("active", rewardState.mode === "milestone");
   document.getElementById("btnModeCart").classList.toggle("active", rewardState.mode === "cart");
@@ -1498,6 +1679,7 @@ function renderAll() {
   document.getElementById("dashboardContent").classList.toggle("hidden", !hasRecords);
   document.getElementById("sidebarPanel").classList.toggle("hidden", !hasRecords);
   document.querySelector(".container").classList.toggle("empty-mode", !hasRecords);
+  document.body.classList.toggle("is-empty", !hasRecords);
 
   if (!hasRecords) {
     document.getElementById("headerSubtitle").textContent = "數據來源：課堂預約歷史 · 請按右上角「+ 匯入預約」貼上紀錄";
@@ -1698,39 +1880,197 @@ function renderAll() {
     toggleBtn.textContent = state.showAllClasses ? "只顯示前 15 項" : `顯示全部 ${classEntriesAll.length} 種課堂`;
   }
 
-  // SECONDARY
+  // SECONDARY (Branch / Instructor) & DAY/TIME HABITS
   if (state.secondaryTab === "branch") {
     const list = [...countBy(active, "branch").entries()].sort((a,b) => b[1]-a[1]).map(([k,v]) => ({ label: k, count: v }));
     renderBarList("secondaryBars", list, total, () => "#ff5a5f");
-  } else if (state.secondaryTab === "instructor") {
+  } else {
     const list = [...countBy(active, "instructor").entries()].sort((a,b) => b[1]-a[1]).slice(0, 12).map(([k,v]) => ({ label: k, count: v }));
     renderBarList("secondaryBars", list, total, () => "#84cc16");
-  } else {
-    const dowList = DOW_ORDER.map(d => ({ label: `星期${DOW_ZH[d]} (${d})`, count: active.filter(r => r.dow === d).length, kind: "dow" }));
-    const slotList = SLOT_ORDER.map(s => ({ label: s, count: active.filter(r => r.timeSlot === s).length, kind: "slot" }));
-    renderBarList("secondaryBars", [...dowList, ...slotList], total, e => e.kind === "dow" ? "#ff5a5f" : "#84cc16");
   }
+  const dowList = DOW_ORDER.map(d => ({ label: `星期${DOW_ZH[d]} (${d})`, count: active.filter(r => r.dow === d).length, kind: "dow" }));
+  const slotList = SLOT_ORDER.map(s => ({ label: s, count: active.filter(r => r.timeSlot === s).length, kind: "slot" }));
+  renderBarList("dayTimeBars", [...dowList, ...slotList], total, e => e.kind === "dow" ? "#ff5a5f" : "#84cc16");
 
-  // INSIGHTS
+  // INSIGHTS & PERSONALIZED RECOMMENDATIONS
   const insightsEl = document.getElementById("insightsBox");
   if (total === 0) {
     insightsEl.innerHTML = `<div class="insight-box coral-accent"><strong>沒有符合條件的課堂</strong>請在左欄重新勾選出席狀態、年份、月份或課堂類型。</div>`;
   } else {
     const topCat = catEntries[0];
+    const topCatPct = (topCat.count / total * 100);
     const topCls = classEntriesAll[0];
-    const topBranch = [...countBy(active, "branch").entries()].sort((a,b) => b[1]-a[1])[0];
-    const topInst = [...countBy(active, "instructor").entries()].sort((a,b) => b[1]-a[1])[0];
+    const uniqueClassTypes = classEntriesAll.length;
+
+    const branchSorted = [...countBy(active, "branch").entries()].sort((a,b) => b[1]-a[1]);
+    const topBranch = branchSorted[0];
+    const instSorted = [...countBy(active, "instructor").entries()].sort((a,b) => b[1]-a[1]);
+    const topInst = instSorted[0];
+    const secondInst = instSorted[1];
+
+    // Strength/Cardio/Apparatus vs Mat Flow vs Recovery/Stretch mix (exact category alignment)
+    const strengthCardioCnt = active.filter(r =>
+      r.category.includes("Reformer") || r.category.includes("Cardio") || r.category.includes("Aerial")
+    ).length;
+    const matFlowCnt = active.filter(r =>
+      r.category.includes("Mat & Flow") || r.category.includes("Wheel")
+    ).length;
+    const stretchRelaxCnt = active.filter(r =>
+      r.category.includes("Stretch") || r.category.includes("Recovery")
+    ).length;
+    const reformCnt = active.filter(r => r.category.includes("Reformer")).length;
+    const activeDynCnt = strengthCardioCnt + matFlowCnt;
+    const dynPct = (activeDynCnt / total * 100);
+    const scPct = (strengthCardioCnt / total * 100);
+    const mfPct = (matFlowCnt / total * 100);
+    const recPct = (stretchRelaxCnt / total * 100);
+
+    let balanceTip = "";
+    if (recPct >= 55) {
+      balanceTip = "伸展與修復基礎紮實！建議每週可酌量加入 1 堂器械、心肺或流動課（如 Reformer、Tabata 或 Hatha），加強關節穩定與肌耐力。";
+    } else if (scPct >= 60) {
+      balanceTip = "器械與肌力心肺強度十足！建議每週至少配搭 1 堂伸展或筋膜放鬆課（如 Yoga Stretch / Foam Roller / 筋膜放鬆術），預防緊繃與代償。";
+    } else {
+      balanceTip = "肌力器械、墊上流動與伸展修復三大面向比例均衡、剛柔並重，既提升體能又照顧深層恢復，是最容易長期堅持的理想結構。";
+    }
+
+    // Momentum & weekly streak
+    const weekSet = new Set();
+    for (const r of active) {
+      const [yy, mm, dd] = r.date.split("-").map(Number);
+      const dt = new Date(Date.UTC(yy, mm - 1, dd));
+      const dayNum = (dt.getUTCDay() + 6) % 7; // Mon=0..Sun=6
+      dt.setUTCDate(dt.getUTCDate() - dayNum);
+      weekSet.add(dt.toISOString().slice(0, 10));
+    }
+    const sortedWeeks = [...weekSet].sort();
+    let maxStreak = 0, curStreak = 0, prevWk = null;
+    for (const wk of sortedWeeks) {
+      const curMs = Date.parse(wk + "T00:00:00Z");
+      if (prevWk !== null && Math.round((curMs - prevWk) / 604800000) === 1) curStreak++;
+      else curStreak = 1;
+      if (curStreak > maxStreak) maxStreak = curStreak;
+      prevWk = curMs;
+    }
+    const avgPerActiveWeek = sortedWeeks.length ? (total / sortedWeeks.length).toFixed(1) : "0.0";
+
+    const activeMonthsSorted = [...activeMonthMap.entries()].sort((a,b) => a[0].localeCompare(b[0]));
+    let trendText = `有紀錄的 ${sortedWeeks.length} 週內平均每週上 ${avgPerActiveWeek} 堂，最長曾連續 ${maxStreak} 週不間斷練習。`;
+    let trendTip = "維持每週 2–3 堂固定節奏最能累積身體記憶；如遇忙碌月份，寧可減量至每週 1 堂也不要完全中斷。";
+    if (activeMonthsSorted.length >= 4) {
+      const recent3 = activeMonthsSorted.slice(-3);
+      const earlier = activeMonthsSorted.slice(0, -3);
+      const r3Avg = recent3.reduce((s, x) => s + x[1], 0) / recent3.length;
+      const earAvg = earlier.reduce((s, x) => s + x[1], 0) / earlier.length;
+      const diffPct = earAvg ? ((r3Avg - earAvg) / earAvg * 100) : 0;
+      trendText = `近 3 個有紀錄月份月均 ${r3Avg.toFixed(1)} 堂（對比前期月均 ${earAvg.toFixed(1)} 堂，${diffPct >= 0 ? "+" : ""}${diffPct.toFixed(0)}%）；最長連續 ${maxStreak} 週無間斷練習，平均每活躍週 ${avgPerActiveWeek} 堂。`;
+      if (diffPct >= 15) {
+        trendTip = "近期練習頻率明顯上升、動力極佳！建議留意睡眠與筋膜放鬆，讓高頻期能安全轉化為長期體能進步。";
+      } else if (diffPct <= -20) {
+        trendTip = "近期頻率較早前高峰期稍為回落（或因假期／行程影響），可先鎖定每週 2 個固定黃金時段輕鬆重拾節奏。";
+      } else {
+        trendTip = "練習節奏長期維持穩定，波動幅度健康，代表這已成為你生活的一部分而非三分鐘熱度！";
+      }
+    }
+
+    // Pace, Peak Dow/Slot & Back-to-back
     const wknd = active.filter(r => r.dow === "Sat" || r.dow === "Sun").length;
     const wkndPct = (wknd / total * 100).toFixed(1);
-    const reformCnt = active.filter(r => r.category.includes("Reformer")).length;
-    const stretchRelaxCnt = active.filter(r => r.category.includes("Stretch") || r.category.includes("Recovery")).length;
+    const topDowObj = [...dowList].sort((a,b) => b.count - a.count)[0];
+    const topSlotObj = [...slotList].sort((a,b) => b.count - a.count)[0];
+    const multiDayRatio = activeDays ? (multiDays / activeDays * 100) : 0;
+    const paceTip = multiDayRatio >= 30
+      ? `你有 ${multiDayRatio.toFixed(0)}% 的上堂日會連踩 2 堂以上！建議採「先動態肌力、後伸展放鬆」的配搭順序，效果最好且減少拉傷風險。`
+      : `以單堂精練為主，體力分配得宜；偶爾週末時間充裕時，可試試「1 堂肌力 + 1 堂伸展」的連堂組合。`;
+
+    // Credit efficiency & Studio/Instructor
+    const avgCred = total ? (totalCredits / total) : 0;
+    const highCredCnt = active.filter(r => r.creditsDeducted >= 2).length;
+    const lowCredCnt = total - highCredCnt;
+    const varietyTip = uniqueClassTypes >= 15
+      ? `你已探索過 ${uniqueClassTypes} 種不同課堂，涉獵非常廣泛！接下來可鎖定 2–3 門最喜歡的進階課持續深耕，更容易看到動作突破。`
+      : `目前集中於 ${uniqueClassTypes} 種課堂，專注度高！不妨每月撥 1 堂嘗試未上過的新課或不同導師，刺激身體不同肌群。`;
+    const creditTip = highCredCnt > 0
+      ? `2 點或以上課堂（如器械／特色課）佔 ${highCredCnt} 堂，低點數墊上課佔 ${lowCredCnt} 堂；混搭安排既能享受器械精雕，又能拉長套票使用週期。`
+      : `目前全為低點數課堂（平均 ${avgCred.toFixed(2)} 點/堂），點數使用率極高；如想突破平台期，可偶爾用點數體驗 Reformer 或特色課。`;
+
+    // Attendance & Reward Strategy
+    const promoRows = RAW_DATA.filter(r => !excludedIds.has(r.id) && r.date >= PROMO_START && r.date <= PROMO_END);
+    let pConf = 0, pUnv = 0, pAbs = 0, pInel = 0;
+    for (const r of promoRows) {
+      const a = getEffectiveAttendance(r);
+      if (a === "confirmed") pConf++;
+      else if (a === "unverified") pUnv++;
+      else if (a === "absent") pAbs++;
+      else pInel++;
+    }
+    const curStamps = pConf + (rewardState.includeUnverified ? pUnv : 0) + rewardState.vipBonus;
+    const nextT = REWARD_TIERS.find(t => curStamps < t.stamps);
+    const nowDt = new Date();
+    const daysLeft = Math.ceil((new Date(2026, 11, 31) - new Date(nowDt.getFullYear(), nowDt.getMonth(), nowDt.getDate())) / 86400000);
+    const promoCheckedDenom = pConf + pAbs;
+    const attRateText = promoCheckedDenom > 0
+      ? `活動期已核對常規課出席率為 ${(pConf / promoCheckedDenom * 100).toFixed(1)}%（確認 ${pConf} 堂、缺席/未點名 ${pAbs} 堂、Workshop 不計 ${pInel} 堂），計入會員加成共 ${curStamps} 個印花。`
+      : `活動期預約共 ${promoRows.length} 堂（其中 ${pUnv} 堂待核實、${pInel} 堂 Workshop 不計），目前估算 ${curStamps} 個印花。`;
+
+    let rewardTip = "";
+    if (pUnv > 0) {
+      rewardTip = `尚有 ${pUnv} 堂活動期紀錄未核對點名狀態；建議先向場館索取出席紀錄並用頂部「✓ 核對出席」核實，避免落差影響換領規劃。`;
+    } else if (nextT) {
+      const gap = nextT.stamps - curStamps;
+      const wksLeft = Math.max(1, Math.ceil(daysLeft / 7));
+      rewardTip = `距離下一級「${nextT.stamps} 印花 · ${nextT.title}」還欠 ${gap} 堂${daysLeft > 0 ? `（餘 ${daysLeft} 天，平均每週約需 ${(gap / wksLeft).toFixed(1)} 堂）` : ""}；留意 Workshop 不計印花。`;
+    } else {
+      rewardTip = `已超越最高 88 印花門檻（多出 ${curStamps - 88} 個）！${daysLeft > 0 ? `距離 12/31 尚餘 ${daysLeft} 天，` : ""}建議盡早向場館確認換領屬「累計制」或「扣印花制」及 $488/4堂條款限制，善用所有印花。`;
+    }
+
     const boxes = [
-      { cls: "coral-accent", title: "主力課堂類型 / Top Focus", body: `最常上的是「${shortCatLabel(topCat.label)}」（${topCat.count} 堂，${(topCat.count/total*100).toFixed(1)}%），單一最愛課堂為「${topCls.label}」（${topCls.count} 堂）。` },
-      { cls: "lime-accent", title: "運動結構平衡 / Training Mix", body: `Stretch & Recovery 共 ${stretchRelaxCnt} 堂（${(stretchRelaxCnt/total*100).toFixed(1)}%），Reformer 共 ${reformCnt} 堂（${(reformCnt/total*100).toFixed(1)}%），剛柔並重。` },
-      { cls: "coral-accent", title: "上堂節奏與連堂習慣 / Pace & Back-to-Back", body: `週末（六、日）佔 ${wknd} 堂（${wkndPct}%）；在 ${activeDays} 個上堂日中，有 ${multiDays} 天連踩 2 堂或以上${topDay ? `（最高單日 ${topDay[0]} 上 ${topDay[1]} 堂）` : ""}。` },
-      { cls: "lime-accent", title: "常用分店與導師 / Favorite Studio & Teacher", body: `最常去「${topBranch[0]}」（${topBranch[1]} 堂，${(topBranch[1]/total*100).toFixed(1)}%），最常跟隨導師為「${topInst[0]}」（${topInst[1]} 堂，${(topInst[1]/total*100).toFixed(1)}%）。` }
+      {
+        cls: "coral-accent",
+        title: "🎯 主力課堂與探索廣度 / Focus & Variety",
+        body: `最常上的是「${shortCatLabel(topCat.label)}」（${topCat.count} 堂，${topCatPct.toFixed(1)}%），單一最愛課堂為「${topCls.label}」（${topCls.count} 堂），合共體驗了 ${uniqueClassTypes} 種不同課堂。`,
+        tip: varietyTip
+      },
+      {
+        cls: "lime-accent",
+        title: "⚖️ 動靜比例與訓練平衡 / Strength vs. Recovery",
+        body: `器械／肌力心肺（Reformer ${reformCnt}、Cardio、Aerial）共 ${strengthCardioCnt} 堂（${scPct.toFixed(1)}%），墊上流動與瑜伽輪 ${matFlowCnt} 堂（${mfPct.toFixed(1)}%），伸展與放鬆修復 ${stretchRelaxCnt} 堂（${recPct.toFixed(1)}%）。`,
+        tip: balanceTip
+      },
+      {
+        cls: "coral-accent",
+        title: "📈 練習趨勢與持續力 / Momentum & Streak",
+        body: trendText,
+        tip: trendTip
+      },
+      {
+        cls: "lime-accent",
+        title: "⏱️ 黃金時段與連堂節奏 / Peak Rhythm & Recovery",
+        body: `最常在「${topDowObj.label}」（${topDowObj.count} 堂）及「${topSlotObj.label}」（${topSlotObj.count} 堂）練習；週末佔 ${wkndPct}%，${activeDays} 個上堂日中有 ${multiDays} 天連上 2 堂以上${topDay ? `（最高單日 ${topDay[0]} 上 ${topDay[1]} 堂）` : ""}。`,
+        tip: paceTip
+      },
+      {
+        cls: "coral-accent",
+        title: "💰 點數效率與常用場館 / Credits, Studio & Teachers",
+        body: `平均每堂扣減 ${avgCred.toFixed(2)} 點數；最常到「${topBranch[0]}」（${topBranch[1]} 堂，${(topBranch[1]/total*100).toFixed(1)}%），最常跟隨導師為「${topInst[0]}」（${topInst[1]} 堂）${secondInst ? `與「${secondInst[0]}」（${secondInst[1]} 堂）` : ""}。`,
+        tip: creditTip
+      },
+      {
+        cls: "lime-accent",
+        title: "🎁 出席核對與獎賞策略 / Attendance & Stamps Tip",
+        body: attRateText,
+        tip: rewardTip
+      }
     ];
-    insightsEl.innerHTML = boxes.map(b => `<div class="insight-box ${b.cls}"><strong>${escapeHtml(b.title)}</strong>${escapeHtml(b.body)}</div>`).join("");
+    insightsEl.innerHTML = boxes.map(b => `
+      <div class="insight-box ${b.cls}">
+        <div>
+          <strong>${escapeHtml(b.title)}</strong>
+          <div>${escapeHtml(b.body)}</div>
+        </div>
+        <div class="insight-tip"><b>💡 建議與見解：</b>${escapeHtml(b.tip)}</div>
+      </div>
+    `).join("");
   }
 
   // DETAILED LOG
@@ -1782,13 +2122,34 @@ function renderAll() {
 }
 
 // Event Wiring
+(function wireOriginStory() {
+  const toggleBtn = document.getElementById("btnToggleStory");
+  const closeBtn = document.getElementById("btnCloseStory");
+  const bodyEl = document.getElementById("originStoryBody");
+  const pillEl = document.getElementById("storyPillText");
+  if (!toggleBtn || !bodyEl) return;
+  function setOpen(isOpen) {
+    bodyEl.classList.toggle("hidden", !isOpen);
+    toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    if (pillEl) pillEl.textContent = isOpen ? "收起內容 ▴" : "點此展開閱讀 ▾";
+  }
+  toggleBtn.addEventListener("click", () => setOpen(bodyEl.classList.contains("hidden")));
+  if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+})();
+
 document.getElementById("btnToggleTheme").addEventListener("click", () => {
   applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
   renderAll();
 });
 document.getElementById("profileSelect").addEventListener("change", e => { if (e.target.value) loadProfile(e.target.value); });
-document.getElementById("vipTierSelect").addEventListener("change", e => { rewardState.vipBonus = Number(e.target.value); saveRewardPrefs(); renderRewardCalculator(); });
-document.getElementById("includeUnverifiedStamps").addEventListener("change", e => { rewardState.includeUnverified = e.target.checked; saveRewardPrefs(); renderRewardCalculator(); });
+document.querySelectorAll("[data-vip-bonus]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    rewardState.vipBonus = Number(btn.dataset.vipBonus);
+    saveRewardPrefs();
+    renderAll();
+  });
+});
+document.getElementById("includeUnverifiedStamps").addEventListener("change", e => { rewardState.includeUnverified = e.target.checked; saveRewardPrefs(); renderAll(); });
 document.getElementById("btnModeMilestone").addEventListener("click", () => { rewardState.mode = "milestone"; saveRewardPrefs(); renderRewardCalculator(); });
 document.getElementById("btnModeCart").addEventListener("click", () => { rewardState.mode = "cart"; saveRewardPrefs(); renderRewardCalculator(); });
 document.getElementById("btnAttConfirmedOnly").addEventListener("click", () => { state.attendances = new Set(["confirmed"]); renderAll(); });
@@ -1818,12 +2179,11 @@ document.getElementById("searchInput").addEventListener("input", e => { state.se
 document.getElementById("toggleZeroMonths").addEventListener("change", e => { state.showZeroMonths = e.target.checked; renderAll(); });
 document.getElementById("btnToggleAllClasses").addEventListener("click", () => { state.showAllClasses = !state.showAllClasses; renderAll(); });
 
-["tabBranch", "tabInstructor", "tabDow"].forEach(id => {
+["tabBranch", "tabInstructor"].forEach(id => {
   document.getElementById(id).addEventListener("click", () => {
-    state.secondaryTab = id === "tabBranch" ? "branch" : (id === "tabInstructor" ? "instructor" : "dow");
+    state.secondaryTab = id === "tabBranch" ? "branch" : "instructor";
     document.getElementById("tabBranch").classList.toggle("active", state.secondaryTab === "branch");
     document.getElementById("tabInstructor").classList.toggle("active", state.secondaryTab === "instructor");
-    document.getElementById("tabDow").classList.toggle("active", state.secondaryTab === "dow");
     renderAll();
   });
 });

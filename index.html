@@ -19,15 +19,16 @@
     --row-hover: #fcfcfd;
     --btn-hover: #efeff2;
     --zero-bar: #e8e8ed;
-    --select-arrow: "%236e6e73";
 
-    /* Apple-inspired Lime & Coral (Light) */
     --coral: #ff5a5f;
     --coral-deep: #e03e46;
     --coral-soft: #fff0f0;
     --lime: #84cc16;
     --lime-deep: #4d7c0f;
     --lime-soft: #f2fce2;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --slate-soft: #f1f5f9;
     --notice-text: #991b1b;
 
     --radius: 20px;
@@ -50,13 +51,15 @@
     --btn-hover: #2c2c2e;
     --zero-bar: #323236;
 
-    /* Apple-inspired Lime & Coral (Dark) */
     --coral: #ff6961;
     --coral-deep: #ff857d;
     --coral-soft: rgba(255, 105, 97, 0.16);
     --lime: #a3e635;
     --lime-deep: #bef264;
     --lime-soft: rgba(163, 230, 53, 0.16);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.15);
+    --slate-soft: rgba(148, 163, 184, 0.16);
     --notice-text: #fca5a5;
 
     --shadow: 0 6px 28px rgba(0, 0, 0, 0.42);
@@ -72,11 +75,9 @@
     color: var(--text);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    
   }
   .num { font-variant-numeric: tabular-nums; }
 
-  /* Apple-style Frosted Glass Header */
   header {
     position: sticky;
     top: 0;
@@ -91,825 +92,347 @@
     background: linear-gradient(90deg, #a3e635 0%, #84cc16 32%, #ff7b6b 70%, #ff5a5f 100%);
   }
   .header-inner {
-    max-width: 1400px;
+    max-width: 1420px;
     margin: 0 auto;
-    padding: 16px 24px;
+    padding: 15px 22px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
+  .brand { display: flex; align-items: center; gap: 13px; }
   .brand-orb {
-    width: 42px;
-    height: 42px;
-    border-radius: 13px;
+    width: 42px; height: 42px; border-radius: 13px;
     background: linear-gradient(135deg, #9be12c 0%, #84cc16 42%, #ff6f61 78%, #ff5a5f 100%);
     box-shadow: 0 6px 16px rgba(255, 90, 95, 0.24);
-    display: grid;
-    place-items: center;
-    color: #fff;
-    font-weight: 800;
-    font-size: 1.12rem;
-    flex-shrink: 0;
+    display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.12rem; flex-shrink: 0;
   }
-  .title-wrap h1 {
-    margin: 0;
-    font-size: 1.32rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-  }
-  .title-wrap p {
-    margin: 2px 0 0;
-    color: var(--muted);
-    font-size: 0.83rem;
-  }
-
-  .header-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
+  .title-wrap h1 { margin: 0; font-size: 1.28rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+  .title-wrap p { margin: 2px 0 0; color: var(--muted); font-size: 0.82rem; }
+  .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
   .profile-select {
     appearance: none;
     background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' stroke='%238e8e93' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    padding: 8px 34px 8px 14px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--text);
-    cursor: pointer;
-    outline: none;
+    border: 1px solid var(--border-strong); border-radius: 999px;
+    padding: 8px 34px 8px 14px; font-size: 0.83rem; font-weight: 600; color: var(--text); cursor: pointer; outline: none;
   }
   .profile-select:focus { border-color: var(--coral); }
-
   .btn {
-    appearance: none;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--text);
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 0.83rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.16s ease;
+    appearance: none; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    padding: 7px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.16s ease;
   }
   .btn:hover { background: var(--btn-hover); }
-  .btn-coral {
-    background: var(--coral);
-    color: #fff;
-    border-color: var(--coral);
-    box-shadow: 0 3px 10px rgba(255, 90, 95, 0.25);
-  }
+  .btn-coral { background: var(--coral); color: #fff; border-color: var(--coral); box-shadow: 0 3px 10px rgba(255, 90, 95, 0.25); }
   .btn-coral:hover { filter: brightness(0.94); }
-  .btn-lime {
-    background: var(--lime-soft);
-    color: var(--lime-deep);
-    border-color: rgba(132, 204, 22, 0.35);
-  }
+  .btn-lime { background: var(--lime-soft); color: var(--lime-deep); border-color: rgba(132, 204, 22, 0.35); }
   .btn-lime:hover { filter: brightness(0.96); }
-
   .btn-sm {
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--text);
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-size: 0.77rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    padding: 5px 11px; border-radius: 999px; font-size: 0.77rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
   }
   .btn-sm:hover { background: var(--coral-soft); border-color: rgba(255, 90, 95, 0.45); color: var(--coral-deep); }
-  .btn-sm.active {
-    background: var(--text);
-    color: var(--bg);
-    border-color: var(--text);
-  }
-  .btn-sm.lime-pill:hover {
-    background: var(--lime-soft);
-    border-color: rgba(132, 204, 22, 0.5);
-    color: var(--lime-deep);
-  }
+  .btn-sm.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn-sm.lime-pill:hover { background: var(--lime-soft); border-color: rgba(132, 204, 22, 0.5); color: var(--lime-deep); }
 
   .container.empty-mode { grid-template-columns: 1fr !important; max-width: 720px; }
   .container {
-    max-width: 1400px;
-    margin: 22px auto 36px;
-    padding: 0 22px;
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    gap: 22px;
-    align-items: start;
+    max-width: 1420px; margin: 22px auto 36px; padding: 0 22px;
+    display: grid; grid-template-columns: 320px 1fr; gap: 22px; align-items: start;
   }
-  @media (max-width: 1040px) {
-    .container { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 1040px) { .container { grid-template-columns: 1fr; } }
 
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 20px 22px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 20px 22px;
   }
   .card h2 {
-    margin: 0 0 14px;
-    font-size: 1.04rem;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    margin: 0 0 14px; font-size: 1.04rem; font-weight: 700; letter-spacing: -0.015em;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
   }
-  .sub-label {
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--muted);
-  }
+  .sub-label { font-size: 0.78rem; font-weight: 500; color: var(--muted); }
 
-  /* Sidebar */
   .sidebar {
-    position: sticky;
-    top: 92px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    max-height: calc(100vh - 110px);
-    overflow-y: auto;
-    padding-right: 2px;
+    position: sticky; top: 92px; display: flex; flex-direction: column; gap: 14px;
+    max-height: calc(100vh - 110px); overflow-y: auto; padding-right: 2px;
   }
-  @media (max-width: 1040px) {
-    .sidebar { position: static; max-height: none; }
-  }
+  @media (max-width: 1040px) { .sidebar { position: static; max-height: none; } }
   .filter-block {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 15px 16px;
-    box-shadow: var(--shadow-sm);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 15px 16px; box-shadow: var(--shadow-sm);
   }
-  .filter-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    gap: 8px;
-  }
-  .filter-title {
-    font-weight: 700;
-    font-size: 0.89rem;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-  .filter-links {
-    display: flex;
-    gap: 10px;
-  }
-  .link-btn {
-    background: none;
-    border: none;
-    color: var(--coral-deep);
-    cursor: pointer;
-    padding: 0;
-    font-weight: 600;
-    font-size: 0.76rem;
-  }
+  .filter-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+  .filter-title { font-weight: 700; font-size: 0.89rem; letter-spacing: -0.01em; color: var(--text); }
+  .filter-links { display: flex; gap: 10px; }
+  .link-btn { background: none; border: none; color: var(--coral-deep); cursor: pointer; padding: 0; font-weight: 600; font-size: 0.76rem; }
   .link-btn:hover { text-decoration: underline; }
-
-  .checklist {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    max-height: 220px;
-    overflow-y: auto;
-    padding-right: 4px;
-  }
-  .checklist.compact {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px 8px;
-    max-height: 240px;
-  }
-  .checklist.grid3 {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
-    max-height: none;
-  }
+  .checklist { display: flex; flex-direction: column; gap: 5px; max-height: 220px; overflow-y: auto; padding-right: 4px; }
+  .checklist.compact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; max-height: 240px; }
+  .checklist.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; max-height: none; }
   .check-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    padding: 5px 7px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 0.83rem;
-    transition: background 0.12s;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 5px 7px; border-radius: 10px; cursor: pointer; font-size: 0.83rem; transition: background 0.12s;
   }
   .check-item:hover { background: var(--surface-soft); }
-  .check-left {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-width: 0;
-  }
-  .check-left input[type="checkbox"] {
-    accent-color: var(--coral);
-    width: 15px;
-    height: 15px;
-    flex-shrink: 0;
-    cursor: pointer;
-  }
-  .check-text {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .badge {
-    background: var(--lime-soft);
-    color: var(--lime-deep);
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-    flex-shrink: 0;
-  }
+  .check-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .check-left input[type="checkbox"] { accent-color: var(--coral); width: 15px; height: 15px; flex-shrink: 0; cursor: pointer; }
+  .check-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .badge { background: var(--lime-soft); color: var(--lime-deep); font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
   .search-input {
-    width: 100%;
-    padding: 9px 13px;
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
-    background: var(--surface-soft);
-    color: var(--text);
-    font-size: 0.86rem;
-    outline: none;
-    transition: all 0.15s;
+    width: 100%; padding: 9px 13px; border: 1px solid var(--border-strong); border-radius: 12px;
+    background: var(--surface-soft); color: var(--text); font-size: 0.86rem; outline: none; transition: all 0.15s;
   }
-  .search-input:focus {
-    background: var(--surface);
-    border-color: var(--coral);
-    box-shadow: 0 0 0 3px rgba(255, 90, 95, 0.16);
-  }
-  details.filter-block summary {
-    list-style: none;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 700;
-    font-size: 0.89rem;
-  }
+  .search-input:focus { background: var(--surface); border-color: var(--coral); box-shadow: 0 0 0 3px rgba(255, 90, 95, 0.16); }
+  details.filter-block summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.89rem; }
   details.filter-block summary::-webkit-details-marker { display: none; }
   details.filter-block[open] summary { margin-bottom: 10px; }
 
-  /* Main */
-  .main {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    min-width: 0;
-  }
-
-  /* KPI Grid */
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-  }
-  @media (max-width: 860px) {
-    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
+  .main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .kpi {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-    box-shadow: var(--shadow);
-    position: relative;
-    overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow); position: relative; overflow: hidden;
   }
-  .kpi::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3.5px;
-    background: var(--coral);
-  }
+  .kpi::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--coral); }
   .kpi.lime::before { background: var(--lime); }
-  .kpi-label {
-    font-size: 0.78rem;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  .kpi-val {
-    font-size: 1.95rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: var(--text);
-    margin: 5px 0 3px;
-    line-height: 1.12;
-  }
+  .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 1.95rem; font-weight: 800; letter-spacing: -0.03em; color: var(--text); margin: 5px 0 3px; line-height: 1.12; }
   .kpi.coral .kpi-val { color: var(--coral-deep); }
   .kpi.lime .kpi-val { color: var(--lime-deep); }
-  .kpi-sub {
-    font-size: 0.77rem;
-    color: var(--muted);
+  .kpi-sub { font-size: 0.77rem; color: var(--muted); }
+
+  /* Reward Stamp Calculator */
+  .reward-card { border: 1.5px solid rgba(255, 90, 95, 0.24); }
+  .reward-controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px 14px; margin-bottom: 14px;
+  }
+  .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.82rem; }
+  .ctrl-group select {
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  .reward-summary-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 820px) { .reward-summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .rs-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 13px; padding: 10px 13px; }
+  .rs-box.highlight-coral { background: var(--coral-soft); border-color: rgba(255, 90, 95, 0.3); }
+  .rs-box.highlight-lime { background: var(--lime-soft); border-color: rgba(132, 204, 22, 0.35); }
+  .rs-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+  .rs-val { font-size: 1.38rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
+  .rs-sub { font-size: 0.73rem; color: var(--muted); }
+  .progress-wrap { margin: 4px 0 14px; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; flex-wrap: wrap; gap: 6px; }
+  .progress-track { height: 12px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #9be12c 0%, #84cc16 40%, #ff7b6b 78%, #ff5a5f 100%); transition: width 0.25s ease; }
+  .reward-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .tier-card {
+    border: 1px solid var(--border); border-radius: 14px; padding: 12px 13px;
+    background: var(--surface-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  }
+  .tier-card.unlocked { background: var(--lime-soft); border-color: rgba(132, 204, 22, 0.4); }
+  .tier-card.selected-cart { background: var(--coral-soft); border-color: rgba(255, 90, 95, 0.45); }
+  .tier-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .tier-stamps { font-weight: 800; font-size: 0.96rem; color: var(--coral-deep); }
+  .tier-card.unlocked .tier-stamps { color: var(--lime-deep); }
+  .tier-name { font-weight: 700; font-size: 0.88rem; }
+  .tier-note { font-size: 0.72rem; color: var(--muted); }
+  .qty-ctrl { display: inline-flex; align-items: center; gap: 6px; }
+  .qty-btn {
+    width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--text); font-weight: 800; cursor: pointer; display: grid; place-items: center; padding: 0;
+  }
+  .qty-btn:hover { border-color: var(--coral); color: var(--coral-deep); }
+  .cart-banner {
+    margin-top: 12px; padding: 11px 14px; border-radius: 13px; font-size: 0.85rem; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .cart-banner.ok { background: var(--lime-soft); color: var(--lime-deep); border: 1px solid rgba(132, 204, 22, 0.4); }
+  .cart-banner.need { background: var(--coral-soft); color: var(--coral-deep); border: 1px solid rgba(255, 90, 95, 0.35); }
+  .audit-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.79rem; color: var(--muted);
   }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+  .att-select {
+    font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    border: 1px solid transparent; cursor: pointer; outline: none;
   }
-  @media (max-width: 880px) {
-    .grid-2 { grid-template-columns: 1fr; }
-  }
+  .att-confirmed { background: var(--lime-soft); color: var(--lime-deep); border-color: rgba(132, 204, 22, 0.35); }
+  .att-unverified { background: var(--amber-soft); color: var(--amber); border-color: rgba(217, 119, 6, 0.3); }
+  .att-absent { background: var(--coral-soft); color: var(--coral-deep); border-color: rgba(255, 90, 95, 0.4); }
+  .att-ineligible { background: var(--slate-soft); color: var(--muted); border-color: var(--border-strong); }
 
-  /* Tables */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+
   .table-wrap { overflow-x: auto; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.85rem;
-  }
-  th, td {
-    padding: 10px 10px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
-  }
-  th {
-    font-size: 0.76rem;
-    color: var(--muted);
-    font-weight: 600;
-    background: var(--surface-soft);
-    white-space: nowrap;
-  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { padding: 9px 9px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-size: 0.76rem; color: var(--muted); font-weight: 600; background: var(--surface-soft); white-space: nowrap; }
   th.r, td.r { text-align: right; }
   tbody tr:hover td { background: var(--row-hover); }
-  tr.excluded td {
-    opacity: 0.36;
-    text-decoration: line-through;
-  }
+  tr.excluded td { opacity: 0.36; text-decoration: line-through; }
+  tr.row-absent td { background: var(--coral-soft); }
   .total-row td {
-    font-weight: 700;
-    background: linear-gradient(90deg, var(--lime-soft) 0%, var(--coral-soft) 100%);
-    color: var(--text);
-    border-top: 1.5px solid var(--border-strong);
+    font-weight: 700; background: linear-gradient(90deg, var(--lime-soft) 0%, var(--coral-soft) 100%);
+    color: var(--text); border-top: 1.5px solid var(--border-strong);
   }
 
-  /* Bars */
   .bar-list { display: flex; flex-direction: column; gap: 11px; }
   .bar-row { display: flex; flex-direction: column; gap: 5px; }
-  .bar-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.84rem;
-    gap: 8px;
-  }
-  .bar-name {
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-width: 0;
-  }
-  .bar-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .bar-track {
-    height: 9px;
-    background: var(--track);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .bar-fill {
-    height: 100%;
-    border-radius: 999px;
-    transition: width 0.25s ease;
-  }
+  .bar-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; gap: 8px; }
+  .bar-name { font-weight: 600; display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .bar-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .bar-track { height: 9px; background: var(--track); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
 
-  /* Monthly Vertical Chart */
-  .chart-legend {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    font-size: 0.78rem;
-    color: var(--muted);
-    margin-bottom: 4px;
-    flex-wrap: wrap;
-  }
-  .legend-dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
-    margin-right: 5px;
-    vertical-align: -1px;
-  }
+  .chart-legend { display: flex; gap: 14px; align-items: center; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; flex-wrap: wrap; }
+  .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
   .month-chart {
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
-    height: 215px;
-    padding: 18px 8px 6px;
-    overflow-x: auto;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 14px;
+    display: flex; align-items: flex-end; gap: 8px; height: 215px; padding: 18px 8px 6px;
+    overflow-x: auto; border-bottom: 1px solid var(--border); margin-bottom: 14px;
   }
-  .m-col {
-    flex: 1 0 38px;
-    max-width: 58px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 100%;
-    justify-content: flex-end;
-    cursor: pointer;
-  }
+  .m-col { flex: 1 0 38px; max-width: 58px; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; cursor: pointer; }
   .m-col:hover .m-bar { filter: brightness(1.08); transform: translateY(-2px); }
-  .m-val {
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 5px;
-  }
-  .m-bar {
-    width: 72%;
-    min-height: 4px;
-    border-radius: 8px 8px 3px 3px;
-    background: linear-gradient(180deg, #ff7e75 0%, #ff5a5f 100%);
-    transition: height 0.25s ease, transform 0.15s ease;
-  }
-  .m-bar.y-alt {
-    background: linear-gradient(180deg, #a8e838 0%, #78c00f 100%);
-  }
-  .m-bar.zero {
-    background: var(--zero-bar);
-    min-height: 3px;
-  }
-  .m-lbl {
-    font-size: 0.7rem;
-    color: var(--muted);
-    margin-top: 6px;
-    white-space: nowrap;
-  }
+  .m-val { font-size: 0.74rem; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+  .m-bar { width: 72%; min-height: 4px; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #ff7e75 0%, #ff5a5f 100%); transition: height 0.25s ease, transform 0.15s ease; }
+  .m-bar.y-alt { background: linear-gradient(180deg, #a8e838 0%, #78c00f 100%); }
+  .m-bar.zero { background: var(--zero-bar); min-height: 3px; }
+  .m-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 6px; white-space: nowrap; }
 
-  /* Insights */
-  .insights {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  @media (max-width: 820px) {
-    .insights { grid-template-columns: 1fr; }
-  }
-  .insight-box {
-    background: var(--surface-soft);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 13px 15px;
-    font-size: 0.85rem;
-  }
-  .insight-box strong {
-    display: block;
-    margin-bottom: 4px;
-    font-size: 0.84rem;
-    color: var(--text);
-  }
+  .insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 820px) { .insights { grid-template-columns: 1fr; } }
+  .insight-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px; font-size: 0.85rem; }
+  .insight-box strong { display: block; margin-bottom: 4px; font-size: 0.84rem; color: var(--text); }
   .insight-box.coral-accent { border-left: 3.5px solid var(--coral); }
   .insight-box.lime-accent { border-left: 3.5px solid var(--lime); }
 
-  .tag {
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 0.73rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
+  .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 600; white-space: nowrap; }
   .notice-bar {
-    background: var(--coral-soft);
-    border: 1px solid rgba(255, 90, 95, 0.3);
-    color: var(--notice-text);
-    border-radius: 14px;
-    padding: 10px 16px;
-    font-size: 0.84rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
+    background: var(--coral-soft); border: 1px solid rgba(255, 90, 95, 0.3); color: var(--notice-text);
+    border-radius: 14px; padding: 10px 16px; font-size: 0.84rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
   }
-  .empty-hero {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 40px 28px;
-    text-align: center;
-    box-shadow: var(--shadow);
-  }
-  .empty-hero h2 {
-    justify-content: center;
-    font-size: 1.35rem;
-    margin-bottom: 8px;
-  }
-  .empty-hero p {
-    max-width: 560px;
-    margin: 0 auto 18px;
-    color: var(--muted);
-    font-size: 0.92rem;
-  }
+  .empty-hero { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 40px 28px; text-align: center; box-shadow: var(--shadow); }
+  .empty-hero h2 { justify-content: center; font-size: 1.35rem; margin-bottom: 8px; }
+  .empty-hero p { max-width: 560px; margin: 0 auto 18px; color: var(--muted); font-size: 0.92rem; }
   .page-footer {
-    max-width: 1400px;
-    margin: 0 auto 44px;
-    padding: 14px 22px 0;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 0.78rem;
-    color: var(--muted);
+    max-width: 1420px; margin: 0 auto 44px; padding: 14px 22px 0; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; color: var(--muted);
   }
   .hidden { display: none !important; }
 
-  /* Modal */
   .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    z-index: 100;
-    display: grid;
-    place-items: center;
-    padding: 18px;
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    z-index: 100; display: grid; place-items: center; padding: 18px;
   }
   .modal {
-    background: var(--surface);
-    border-radius: 22px;
-    width: 100%;
-    max-width: 680px;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 24px 26px;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.32);
-    border: 1px solid var(--border);
+    background: var(--surface); border-radius: 22px; width: 100%; max-width: 680px; max-height: 90vh;
+    overflow-y: auto; padding: 24px 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.32); border: 1px solid var(--border);
   }
-  .modal h3 {
-    margin: 0 0 6px;
-    font-size: 1.18rem;
-    letter-spacing: -0.02em;
-  }
+  .modal h3 { margin: 0 0 6px; font-size: 1.18rem; letter-spacing: -0.02em; }
   .modal .steps-box {
-    background: var(--surface-soft);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 15px;
-    font-size: 0.84rem;
-    margin: 12px 0 14px;
-    color: var(--text);
+    background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 15px; font-size: 0.84rem; margin: 12px 0 14px; color: var(--text);
   }
   .modal .steps-box ol { margin: 4px 0 0; padding-left: 18px; }
   .modal .steps-box li { margin: 4px 0; }
-  .field-label {
-    display: block;
-    font-size: 0.82rem;
-    font-weight: 700;
-    margin: 12px 0 6px;
-  }
+  .field-label { display: block; font-size: 0.82rem; font-weight: 700; margin: 12px 0 6px; }
   .modal textarea {
-    width: 100%;
-    min-height: 170px;
-    border-radius: 12px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-soft);
-    color: var(--text);
-    padding: 10px 12px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.8rem;
-    resize: vertical;
-    outline: none;
+    width: 100%; min-height: 170px; border-radius: 12px; border: 1px solid var(--border-strong);
+    background: var(--surface-soft); color: var(--text); padding: 10px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; resize: vertical; outline: none;
   }
-  .modal textarea:focus {
-    background: var(--surface);
-    border-color: var(--coral);
-    box-shadow: 0 0 0 3px rgba(255, 90, 95, 0.16);
-  }
-  .modal-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 16px;
-  }
-  .status-msg {
-    font-size: 0.83rem;
-    font-weight: 600;
-    margin-top: 8px;
-  }
+  .modal textarea:focus { background: var(--surface); border-color: var(--coral); box-shadow: 0 0 0 3px rgba(255, 90, 95, 0.16); }
+  .modal-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .status-msg { font-size: 0.83rem; font-weight: 600; margin-top: 8px; }
   .status-msg.ok { color: var(--lime-deep); }
   .status-msg.err { color: var(--coral-deep); }
 
   .print-header { display: none; }
 
-  @page {
-    size: A4 portrait;
-    margin: 9mm 10mm 10mm 10mm;
-  }
+  @page { size: A4 portrait; margin: 9mm 10mm 10mm 10mm; }
 
   @media print {
     :root, [data-theme="dark"], [data-theme="light"] {
-      --bg: #ffffff !important;
-      --surface: #ffffff !important;
-      --surface-soft: #f8f8fa !important;
-      --border: #e5e5ea !important;
-      --border-strong: #d1d1d6 !important;
-      --text: #1d1d1f !important;
-      --muted: #5c5c60 !important;
-      --track: #efeff4 !important;
-      --zero-bar: #e5e5ea !important;
-      --coral: #ff5a5f !important;
-      --coral-deep: #d93840 !important;
-      --coral-soft: #fff0f0 !important;
-      --lime: #7bc114 !important;
-      --lime-deep: #436e0c !important;
-      --lime-soft: #f2fce2 !important;
+      --bg: #ffffff !important; --surface: #ffffff !important; --surface-soft: #f8f8fa !important;
+      --border: #e5e5ea !important; --border-strong: #d1d1d6 !important;
+      --text: #1d1d1f !important; --muted: #5c5c60 !important; --track: #efeff4 !important; --zero-bar: #e5e5ea !important;
+      --coral: #ff5a5f !important; --coral-deep: #d93840 !important; --coral-soft: #fff0f0 !important;
+      --lime: #7bc114 !important; --lime-deep: #436e0c !important; --lime-soft: #f2fce2 !important;
       color-scheme: light !important;
     }
-    * {
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-    body {
-      background: #fff !important;
-      color: #1d1d1f !important;
-      font-size: 9pt !important;
-      line-height: 1.35 !important;
-    }
-    header, .sidebar, .no-print, .modal-backdrop, .notice-bar { display: none !important; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff !important; color: #1d1d1f !important; font-size: 8.6pt !important; line-height: 1.32 !important; }
+    header, .sidebar, .no-print, .modal-backdrop, .notice-bar, .reward-controls { display: none !important; }
 
-    .print-header {
-      display: block !important;
-      margin: 0 0 10px 0;
-      padding-bottom: 8px;
-      border-bottom: 1.5px solid #e5e5ea;
-    }
-    .print-header-bar {
-      height: 3.5px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #9be12c 0%, #84cc16 35%, #ff7b6b 70%, #ff5a5f 100%);
-      margin-bottom: 8px;
-    }
-    .print-header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-    }
-    .print-header h1 {
-      margin: 0;
-      font-size: 15pt;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #1d1d1f;
-    }
-    .print-header-meta {
-      font-size: 8pt;
-      color: #5c5c60;
-      margin-top: 3px;
-    }
+    .print-header { display: block !important; margin: 0 0 7px 0; padding-bottom: 5px; border-bottom: 1.5px solid #e5e5ea; }
+    .print-header-bar { height: 3.5px; border-radius: 999px; background: linear-gradient(90deg, #9be12c 0%, #84cc16 35%, #ff7b6b 70%, #ff5a5f 100%); margin-bottom: 5px; }
+    .print-header-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .print-header h1 { margin: 0; font-size: 14pt; font-weight: 800; letter-spacing: -0.02em; color: #1d1d1f; }
+    .print-header-meta { font-size: 7.6pt; color: #5c5c60; margin-top: 2px; }
 
-    .container {
-      display: block !important;
-      max-width: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    .main, #dashboardContent {
-      gap: 9px !important;
-    }
+    .container { display: block !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    .main, #dashboardContent { gap: 7px !important; }
 
-    /* Compact 4-column KPI strip */
-    .kpi-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-      gap: 8px !important;
-      break-inside: avoid;
-    }
-    .kpi {
-      padding: 8px 10px !important;
-      border-radius: 10px !important;
-      box-shadow: none !important;
-      border: 1px solid #e5e5ea !important;
-    }
+    .kpi-grid, .reward-summary-strip { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; break-inside: avoid; }
+    .kpi, .rs-box { padding: 6px 8px !important; border-radius: 9px !important; box-shadow: none !important; border: 1px solid #e5e5ea !important; }
     .kpi::before { height: 2.5px !important; }
-    .kpi-label { font-size: 7.2pt !important; }
-    .kpi-val { font-size: 14pt !important; margin: 2px 0 1px !important; }
-    .kpi-sub { font-size: 7pt !important; }
+    .kpi-label, .rs-lbl { font-size: 6.8pt !important; }
+    .kpi-val { font-size: 13pt !important; margin: 2px 0 1px !important; }
+    .rs-val { font-size: 11pt !important; }
+    .kpi-sub, .rs-sub { font-size: 6.6pt !important; }
 
-    /* Compact Cards */
-    .card {
-      padding: 10px 12px !important;
-      border-radius: 11px !important;
-      box-shadow: none !important;
-      border: 1px solid #e5e5ea !important;
-      break-inside: avoid;
-    }
+    .reward-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 5px !important; }
+    .tier-card { padding: 5px 7px !important; border-radius: 8px !important; gap: 2px !important; }
+    .tier-stamps { font-size: 8pt !important; }
+    .tier-name { font-size: 7.2pt !important; }
+    .tier-note { font-size: 6.2pt !important; }
+    .qty-btn { display: none !important; }
+    .cart-banner { padding: 5px 8px !important; font-size: 7.4pt !important; margin-top: 5px !important; }
+    .audit-bar { margin-top: 5px !important; padding-top: 4px !important; font-size: 6.8pt !important; }
+
+    .card { padding: 8px 10px !important; border-radius: 10px !important; box-shadow: none !important; border: 1px solid #e5e5ea !important; break-inside: avoid; }
     .card.allow-break { break-inside: auto !important; }
-    .card h2 {
-      font-size: 9.8pt !important;
-      margin: 0 0 7px !important;
-    }
-    .sub-label { font-size: 7.2pt !important; }
-
-    /* Keep 2-column sections side-by-side on A4 */
-    .grid-2 {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 9px !important;
-      break-inside: avoid;
-    }
-
-    /* Hide interactive checkbox column in all summary & detail tables */
+    .card h2 { font-size: 9.2pt !important; margin: 0 0 5px !important; }
+    .sub-label { font-size: 6.8pt !important; }
+    .grid-2 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7px !important; break-inside: avoid; }
     th.col-check, td.col-check { display: none !important; }
-
-    /* Compact Tables */
     .table-wrap { overflow: visible !important; }
-    table { font-size: 7.8pt !important; }
+    table { font-size: 7.4pt !important; }
     thead { display: table-header-group; }
     tr { break-inside: avoid; }
-    th, td { padding: 3.5px 6px !important; }
-    th { font-size: 7.2pt !important; }
+    th, td { padding: 2.5px 5px !important; }
+    th { font-size: 6.8pt !important; }
 
-    /* Compact Monthly Vertical Chart so all months fit on A4 width */
-    .chart-legend { font-size: 7.2pt !important; margin-bottom: 2px !important; }
-    .month-chart {
-      height: 118px !important;
-      padding: 12px 2px 4px !important;
-      gap: 3px !important;
-      margin-bottom: 8px !important;
-      overflow: visible !important;
-    }
+    .chart-legend { font-size: 6.8pt !important; margin-bottom: 2px !important; }
+    .month-chart { height: 96px !important; padding: 8px 2px 2px !important; gap: 3px !important; margin-bottom: 5px !important; overflow: visible !important; }
     .m-col { flex: 1 1 0 !important; min-width: 0 !important; max-width: none !important; }
-    .m-val { font-size: 6.8pt !important; margin-bottom: 2px !important; }
-    .m-bar { width: 70% !important; max-height: 78px !important; border-radius: 4px 4px 2px 2px !important; }
-    .m-lbl { font-size: 6.2pt !important; margin-top: 3px !important; }
+    .m-val { font-size: 6.4pt !important; margin-bottom: 1.5px !important; }
+    .m-bar { width: 70% !important; max-height: 62px !important; border-radius: 4px 4px 2px 2px !important; }
+    .m-lbl { font-size: 5.8pt !important; margin-top: 2px !important; }
+    #monthSummaryBody td { padding: 2px 5px !important; font-size: 7pt !important; }
 
-    /* Compact Month Table in 2 columns? No, ultra-clean tight rows */
-    #monthSummaryBody td { padding: 2.5px 6px !important; font-size: 7.4pt !important; }
-
-    /* Compact Bars */
-    .bar-list { gap: 5px !important; }
-    .bar-row { gap: 2px !important; }
-    .bar-meta { font-size: 7.6pt !important; }
+    .bar-list { gap: 4px !important; }
+    .bar-row { gap: 1.5px !important; }
+    .bar-meta { font-size: 7.2pt !important; }
     .bar-dot { width: 7px !important; height: 7px !important; }
-    .bar-track { height: 5.5px !important; }
+    .bar-track { height: 5px !important; }
 
-    /* Compact Insights */
-    .insights {
-      grid-template-columns: 1fr !important;
-      gap: 6px !important;
-    }
-    .insight-box {
-      padding: 6px 9px !important;
-      border-radius: 8px !important;
-      font-size: 7.6pt !important;
-    }
-    .insight-box strong { font-size: 7.6pt !important; margin-bottom: 2px !important; }
+    .insights { grid-template-columns: 1fr !important; gap: 4.5px !important; }
+    .insight-box { padding: 5px 8px !important; border-radius: 8px !important; font-size: 7.2pt !important; }
+    .insight-box strong { font-size: 7.2pt !important; margin-bottom: 1px !important; }
 
-    /* Toggle detailed class log visibility in summary vs full print */
     body.print-summary-only #detailedLogCard { display: none !important; }
-    body.print-with-log #detailedLogCard {
-      break-before: page;
-      break-inside: auto !important;
-    }
-    #detailedLogCard table { font-size: 7pt !important; }
-    #detailedLogCard th, #detailedLogCard td { padding: 2.5px 4px !important; }
-    .tag { padding: 1px 5px !important; font-size: 6.6pt !important; }
+    body.print-with-log #detailedLogCard { break-before: page; break-inside: auto !important; }
+    #detailedLogCard table { font-size: 6.6pt !important; }
+    #detailedLogCard th, #detailedLogCard td { padding: 2px 4px !important; }
+    .att-select { appearance: none !important; border: none !important; padding: 1px 4px !important; font-size: 6.4pt !important; }
+    .tag { padding: 1px 5px !important; font-size: 6.2pt !important; }
 
-    .page-footer {
-      margin: 10px 0 0 !important;
-      padding: 6px 0 0 !important;
-      font-size: 7.2pt !important;
-    }
+    .page-footer { margin: 7px 0 0 !important; padding: 5px 0 0 !important; font-size: 6.8pt !important; }
   }
 </style>
 </head>
@@ -922,14 +445,15 @@
       <div class="brand-orb">Y</div>
       <div class="title-wrap">
         <h1>Yoga 學習歷程分析</h1>
-        <p id="headerSubtitle">Yoga Learning Journey · 數據來源：課堂預約歷史</p>
+        <p id="headerSubtitle">Yoga Learning Journey · 數據來源：課堂預約歷史及官方出席核對</p>
       </div>
     </div>
     <div class="header-controls">
       <select id="profileSelect" class="profile-select" title="切換成員檔案 / Switch Profile"></select>
       <button class="btn" id="btnToggleTheme" title="切換日頭 / 深色模式">🌙 深色</button>
-      <button class="btn btn-coral" id="btnOpenImport">+ 匯入紀錄</button>
-      <button class="btn btn-lime" id="btnDownloadBlank" title="下載不含個人資料的空白版給朋友或家人">分享空白版</button>
+      <button class="btn btn-coral" id="btnOpenImport">+ 匯入預約</button>
+      <button class="btn btn-lime" id="btnOpenReconcile" title="貼上公司出席紀錄自動對比缺席堂數">✓ 核對出席</button>
+      <button class="btn" id="btnDownloadBlank" title="下載不含個人資料的空白版給朋友或家人">分享空白版</button>
       <button class="btn" id="btnExportCsv">匯出 CSV</button>
       <button class="btn" id="btnResetAll">重設剔選</button>
       <button class="btn" id="btnOpenPrintModal">列印 / PDF</button>
@@ -938,13 +462,25 @@
 </header>
 
 <div class="container">
-  <!-- LEFT SIDEBAR -->
   <aside class="sidebar" id="sidebarPanel">
     <div class="filter-block">
-      <div class="filter-head">
-        <span class="filter-title">搜尋 / Search</span>
-      </div>
+      <div class="filter-head"><span class="filter-title">搜尋 / Search</span></div>
       <input type="text" id="searchInput" class="search-input" placeholder="搜尋課堂、導師、分店、套票..." />
+    </div>
+
+    <div class="filter-block">
+      <div class="filter-head">
+        <span class="filter-title">出席狀態 / Attendance</span>
+        <div class="filter-links">
+          <button class="link-btn" data-select-all="attendances">全選</button>
+          <button class="link-btn" data-clear-all="attendances">清除</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+        <button class="btn-sm lime-pill" id="btnAttConfirmedOnly">只看已確認出席</button>
+        <button class="btn-sm" id="btnAttAbsentOnly">只看缺席/未點名</button>
+      </div>
+      <div id="filterAttendances" class="checklist"></div>
     </div>
 
     <div class="filter-block">
@@ -994,10 +530,7 @@
     </details>
 
     <details class="filter-block">
-      <summary>
-        <span>分店 / Branch</span>
-        <span class="sub-label">展開 ▾</span>
-      </summary>
+      <summary><span>分店 / Branch</span><span class="sub-label">展開 ▾</span></summary>
       <div class="filter-links" style="margin-bottom:8px;">
         <button class="link-btn" data-select-all="branches">全選</button>
         <button class="link-btn" data-clear-all="branches">清除</button>
@@ -1006,10 +539,7 @@
     </details>
 
     <details class="filter-block">
-      <summary>
-        <span>導師 / Instructor</span>
-        <span class="sub-label">展開 ▾</span>
-      </summary>
+      <summary><span>導師 / Instructor</span><span class="sub-label">展開 ▾</span></summary>
       <div class="filter-links" style="margin-bottom:8px;">
         <button class="link-btn" data-select-all="instructors">全選</button>
         <button class="link-btn" data-clear-all="instructors">清除</button>
@@ -1018,10 +548,7 @@
     </details>
 
     <details class="filter-block">
-      <summary>
-        <span>使用套票 / Package</span>
-        <span class="sub-label">展開 ▾</span>
-      </summary>
+      <summary><span>使用套票 / Package</span><span class="sub-label">展開 ▾</span></summary>
       <div class="filter-links" style="margin-bottom:8px;">
         <button class="link-btn" data-select-all="packages">全選</button>
         <button class="link-btn" data-clear-all="packages">清除</button>
@@ -1030,10 +557,7 @@
     </details>
 
     <details class="filter-block">
-      <summary>
-        <span>星期與時段 / Day & Time</span>
-        <span class="sub-label">展開 ▾</span>
-      </summary>
+      <summary><span>星期與時段 / Day &amp; Time</span><span class="sub-label">展開 ▾</span></summary>
       <div class="filter-links" style="margin-bottom:8px;">
         <button class="link-btn" data-select-all="dows">全選星期</button>
         <button class="link-btn" data-clear-all="dows">清除</button>
@@ -1047,7 +571,6 @@
     </details>
   </aside>
 
-  <!-- RIGHT MAIN CONTENT -->
   <main class="main" id="mainPanel">
     <div id="printHeader" class="print-header">
       <div class="print-header-bar"></div>
@@ -1062,7 +585,7 @@
       <h2>歡迎使用 Yoga 學習歷程分析</h2>
       <p>
         這個頁面完全在你的裝置本機運算，<strong>資料不會上傳到任何伺服器</strong>。
-        只要打開帳戶的「課堂預約歷史」，全選複製文字並貼上，即可統計年份總數、月份總數與課堂類型分類分析。
+        只要打開帳戶的「課堂預約歷史」，全選複製文字並貼上，即可統計年份總數、月份總數、核對實際出席與計算獎勵印花。
       </p>
       <button class="btn btn-coral" id="btnHeroImport">立即匯入課堂預約歷史 / Import History</button>
     </div>
@@ -1073,10 +596,9 @@
         <button class="btn-sm" id="btnClearManualExclusions">恢復全部手動剔除的課堂</button>
       </div>
 
-      <!-- KPI CARDS -->
       <section class="kpi-grid">
         <div class="kpi coral">
-          <div class="kpi-label">已選上堂總數 / Selected Classes</div>
+          <div class="kpi-label">已選課堂總數 / Selected Classes</div>
           <div class="kpi-val num" id="kpiTotal">0</div>
           <div class="kpi-sub num" id="kpiTotalSub">-</div>
         </div>
@@ -1097,7 +619,77 @@
         </div>
       </section>
 
-      <!-- YEAR SUMMARY -->
+      <!-- REWARD STAMP CALCULATOR -->
+      <section class="card reward-card" id="rewardCard">
+        <h2>
+          <span>🎁 獎勵印花換領計算器 / Reward Stamp Calculator</span>
+          <span class="sub-label">活動期：2026-03-01 至 2026-12-31（每出席 1 堂 = 1 印花，Workshop 除外）</span>
+        </h2>
+
+        <div class="reward-controls no-print">
+          <div class="ctrl-group">
+            <label for="vipTierSelect"><strong>會員加成：</strong></label>
+            <select id="vipTierSelect">
+              <option value="0">一般會員 (+0 印花)</option>
+              <option value="10">VIP (+10 印花)</option>
+              <option value="15">Gold VIP (+15 印花)</option>
+            </select>
+            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin-left:6px;">
+              <input type="checkbox" id="includeUnverifiedStamps" style="accent-color:var(--coral);" />
+              <span>連「僅預約/待核實」一併預估</span>
+            </label>
+          </div>
+          <div class="ctrl-group">
+            <button class="btn-sm active" id="btnModeMilestone">累計達標進度</button>
+            <button class="btn-sm" id="btnModeCart">扣印花換領組合</button>
+          </div>
+        </div>
+
+        <div class="reward-summary-strip">
+          <div class="rs-box highlight-coral">
+            <div class="rs-lbl">可用總印花 / Total Stamps</div>
+            <div class="rs-val num" id="rsTotalStamps" style="color:var(--coral-deep);">0</div>
+            <div class="rs-sub num" id="rsStampsFormula">-</div>
+          </div>
+          <div class="rs-box highlight-lime">
+            <div class="rs-lbl">活動期已確認出席 / Confirmed</div>
+            <div class="rs-val num" id="rsConfirmed" style="color:var(--lime-deep);">0 堂</div>
+            <div class="rs-sub num" id="rsPromoScope">-</div>
+          </div>
+          <div class="rs-box">
+            <div class="rs-lbl">最高可達等級 / Unlocked Tier</div>
+            <div class="rs-val num" id="rsTopTier">-</div>
+            <div class="rs-sub num" id="rsNextNeed">-</div>
+          </div>
+          <div class="rs-box">
+            <div class="rs-lbl">距離 12/31 截止 / Days Left</div>
+            <div class="rs-val num" id="rsDaysLeft">-</div>
+            <div class="rs-sub num" id="rsAuditMini">-</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="rewardProgressLeft">達標進度（最高 88 印花）</span>
+            <span class="num" id="rewardProgressRight">0 / 88</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="rewardProgressFill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div id="rewardTiersGrid" class="reward-grid"></div>
+        <div id="rewardCartBanner" class="cart-banner hidden"></div>
+
+        <div class="audit-bar">
+          <span id="auditSummaryText" class="num"></span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" class="no-print">
+            <button class="btn-sm" id="btnJumpAbsent">檢視缺席 / 未點名課堂</button>
+            <button class="btn-sm lime-pill" id="btnOpenReconcileInline">貼上官方出席表自動核對</button>
+          </div>
+        </div>
+      </section>
+
       <section class="card">
         <h2>
           <span>年份總數統計 / Yearly Totals</span>
@@ -1122,10 +714,9 @@
         </div>
       </section>
 
-      <!-- MONTHLY CHART & SUMMARY -->
       <section class="card">
         <h2>
-          <span>月份總數與趨勢 / Monthly Totals & Trend</span>
+          <span>月份總數與趨勢 / Monthly Totals &amp; Trend</span>
           <label class="no-print" style="font-size:0.8rem; font-weight:500; color:var(--muted); display:flex; align-items:center; gap:6px; cursor:pointer;">
             <input type="checkbox" id="toggleZeroMonths" checked style="accent-color:var(--coral);" />
             顯示 0 堂月份
@@ -1151,7 +742,6 @@
         </div>
       </section>
 
-      <!-- CATEGORY & CLASS NAME RANKING -->
       <section class="grid-2">
         <div class="card">
           <h2>
@@ -1172,11 +762,10 @@
         </div>
       </section>
 
-      <!-- SECONDARY BREAKDOWN & INSIGHTS -->
       <section class="grid-2">
         <div class="card">
           <h2>
-            <span>分店、導師與習慣 / Studios & Habits</span>
+            <span>分店、導師與習慣 / Studios &amp; Habits</span>
             <div class="no-print" style="display:flex; gap:6px;">
               <button class="btn-sm active" id="tabBranch">分店</button>
               <button class="btn-sm" id="tabInstructor">導師</button>
@@ -1194,10 +783,9 @@
         </div>
       </section>
 
-      <!-- DETAILED RECORDS TABLE -->
       <section id="detailedLogCard" class="card allow-break">
         <h2>
-          <span>課堂明細表（可逐堂手動剔選）/ Detailed Class Log</span>
+          <span>課堂明細表（可改出席狀態／逐堂剔選）/ Detailed Class Log</span>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;" class="no-print">
             <span class="sub-label num" id="tableCountLabel">顯示 0 筆</span>
             <button class="btn-sm lime-pill" id="btnCheckVisible">勾選目前全部顯示</button>
@@ -1205,13 +793,14 @@
           </div>
         </h2>
         <p class="sub-label no-print" style="margin:-4px 0 12px;">
-          提示：遇到 2 人共用套票（2ppl Share）想排除個別課堂時，直接取消該列勾選，所有年份與月份總數都會立即重算並儲存在瀏覽器。
+          提示：每一堂都可以直接切換「出席狀態」（✅ 已出席 / ❓ 待核實 / ❌ 缺席 / 🚫 條款不計）或手動取消勾選，獎勵印花與所有統計皆會即時重算並自動儲存在瀏覽器。
         </p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th class="col-check" style="width:42px;">計入</th>
+                <th>出席狀態</th>
                 <th>日期</th>
                 <th>時間</th>
                 <th>課堂名稱</th>
@@ -1231,23 +820,22 @@
 </div>
 
 <footer class="page-footer">
-  <span>數據來源：課堂預約歷史（Data Source: Class Booking History）</span>
+  <span>數據來源：課堂預約歷史及官方出席核對（Data Source: Class Booking History &amp; Attendance Reconciliation）</span>
   <span>© 2026 製作人：<a href="mailto:pat@patcatchup.com" style="color:inherit; text-decoration:none; font-weight:600;">pat@patcatchup.com</a> · All Rights Reserved · 本機離線運算</span>
 </footer>
 
-<!-- PRINT PDF OPTIONS MODAL -->
 <div id="printModal" class="modal-backdrop hidden">
   <div class="modal" style="max-width:460px;">
     <h3>列印 / 匯出 PDF 排版選擇</h3>
-    <p class="sub-label" style="margin:0 0 14px;">已針對 A4 紙張優化比例與省墨淺色底色，自動隱藏勾選框並附上篩選摘要。</p>
+    <p class="sub-label" style="margin:0 0 14px;">已針對 A4 紙張優化比例與省墨淺色底色，自動隱藏勾選框並附上篩選摘要與獎勵印花進度。</p>
     <div style="display:flex; flex-direction:column; gap:10px;">
       <button class="btn btn-coral" id="btnPrintSummary" style="padding:12px 16px; text-align:left; border-radius:14px;">
-        <div style="font-size:0.94rem;">📄 精簡摘要版（約 2 頁 A4・推薦）</div>
-        <div style="font-size:0.76rem; opacity:0.92; font-weight:500; margin-top:2px;">包含：總數 KPI、年份總數、月份趨勢與月表、類型分類排行、分店/導師與自動分析</div>
+        <div style="font-size:0.94rem;">📄 精簡摘要版（約 2–3 頁 A4・推薦）</div>
+        <div style="font-size:0.76rem; opacity:0.92; font-weight:500; margin-top:2px;">包含：總數 KPI、獎勵印花計算、年份總數、月份趨勢與月表、類型分類排行與自動分析</div>
       </button>
       <button class="btn btn-lime" id="btnPrintFull" style="padding:12px 16px; text-align:left; border-radius:14px;">
         <div style="font-size:0.94rem;">📚 完整版（含逐堂課堂明細表）</div>
-        <div style="font-size:0.76rem; opacity:0.88; font-weight:500; margin-top:2px;">摘要報表 + 另起新頁列出所有已選課堂明細（自動重複表頭）</div>
+        <div style="font-size:0.76rem; opacity:0.88; font-weight:500; margin-top:2px;">摘要報表 + 另起新頁列出所有已選課堂明細與出席狀態（自動重複表頭）</div>
       </button>
     </div>
     <div class="modal-actions" style="justify-content:flex-end;">
@@ -1256,17 +844,43 @@
   </div>
 </div>
 
-<!-- IMPORT / PROFILE MODAL -->
+<div id="reconcileModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3>核對官方出席名單 / Reconcile Official Attendance</h3>
+    <p class="sub-label" style="margin:0;">將公司提供的出席紀錄文字或表格貼在下方，系統會自動比對日期與時間，標記「✅ 已確認出席」與找出所有「❌ 缺席/未點名」差異。</p>
+    <div class="steps-box">
+      <strong>支援貼上格式範例：</strong>
+      <ol>
+        <li>官方 Excel / PDF 複製出來的列（如 <code>2026-03-01, 10:00:00 a.m.</code> 或 <code>2026-05-14, 8:40:00 p.m.</code>）</li>
+        <li>24 小時制格式（如 <code>2026-05-14 20:40</code> 或 <code>14 - 05 - 2026 20:40</code>）</li>
+      </ol>
+      <div style="margin-top:6px; font-size:0.78rem; color:var(--muted);">
+        比對範圍會自動依你貼上清單的「最早日期 ～ 最晚日期」套用：名單內有的標為 ✅ 已確認出席，範圍內未出現的一般課堂標為 ❌ 缺席/未點名，Workshop 自動維持 🚫 條款不計。
+      </div>
+    </div>
+    <label class="field-label" for="reconcileText">貼上官方出席紀錄 / Paste Attendance List</label>
+    <textarea id="reconcileText" placeholder="例如：&#10;2026-03-01, 10:00:00 a.m.  Hatha Yoga  已出席&#10;2026-03-01, 11:00:00 a.m.  Yoga Stretch  已出席&#10;..."></textarea>
+    <div id="reconcileStatus" class="status-msg"></div>
+    <div class="modal-actions">
+      <button class="btn-sm" id="btnResetAttendanceOverrides">重設手動修改的出席狀態</button>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" id="btnCloseReconcile">取消 / Cancel</button>
+        <button class="btn btn-coral" id="btnRunReconcile">開始自動對比 / Reconcile Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="importModal" class="modal-backdrop hidden">
   <div class="modal">
-    <h3>匯入課堂紀錄 / Import Class Booking History</h3>
+    <h3>匯入課堂預約紀錄 / Import Class Booking History</h3>
     <p class="sub-label" style="margin:0;">100% 離線在本機瀏覽器解析與儲存，資料不會上傳到任何外部伺服器。</p>
     <div class="steps-box">
       <strong>3 步驟快速匯入（電腦／手機皆適用）：</strong>
       <ol>
         <li>登入帳戶頁面（如 <a href="https://enjoyceyogafit.com/?page=account" target="_blank" rel="noopener" style="color:var(--coral-deep); font-weight:600;">課堂預約系統帳戶頁</a>），點選「<strong>課堂預約歷史</strong>」。</li>
         <li>按 <code>Cmd + A</code>（Windows 為 <code>Ctrl + A</code>，手機長按全選）並複製整個頁面文字。</li>
-        <li>在下方輸入成員名稱、貼上文字並按「<strong>解析並加入</strong>」即可！</li>
+        <li>在下方輸入成員名稱、貼上文字並按「<strong>解析並加入</strong>」即可！（新匯入的一般課堂會標示為「❓ 僅預約/待核實」，之後可隨時按「✓ 核對出席」對比）</li>
       </ol>
     </div>
     <label class="field-label" for="importName">成員名稱 / Profile Name</label>
@@ -1290,6 +904,28 @@
 
 <script>
 const EMBEDDED_PROFILES = [];
+const DEFAULT_VIP_BONUS = 0;
+
+const PROMO_START = "2026-03-01";
+const PROMO_END = "2026-12-31";
+
+const REWARD_TIERS = [
+  { stamps: 10, title: "$20 現金券", en: "$20 Cash Voucher", note: "" },
+  { stamps: 20, title: "免費講座", en: "Free Seminar / Talk", note: "" },
+  { stamps: 30, title: "免費墊上瑜伽堂", en: "Free Mat Yoga Class", note: "" },
+  { stamps: 40, title: "Inbody 測試", en: "InBody Assessment", note: "" },
+  { stamps: 50, title: "85 折優惠", en: "15% Off Discount", note: "" },
+  { stamps: 70, title: "$488 / 4 堂墊上瑜伽", en: "$488 / 4 Mat Yoga Classes", note: "不能與 VIP 及續會送多一堂同時使用" },
+  { stamps: 88, title: "8 Credits + Gold VIP", en: "8 Credits + Gold VIP", note: "最高等級大獎" }
+];
+
+const ATT_META = {
+  confirmed:  { label: "✅ 已確認出席", short: "已確認出席", cls: "att-confirmed" },
+  unverified: { label: "❓ 僅預約/待核實", short: "僅預約/待核實", cls: "att-unverified" },
+  absent:     { label: "❌ 缺席/未點名", short: "缺席/未點名", cls: "att-absent" },
+  ineligible: { label: "🚫 條款不計(Workshop)", short: "條款不計", cls: "att-ineligible" }
+};
+const ATT_ORDER = ["confirmed", "unverified", "absent", "ineligible"];
 
 const CAT_COLORS = {
   "Stretch & Flexibility": "#ff5a5f",
@@ -1308,9 +944,10 @@ const SLOT_ORDER = ["上午 (06:00-11:59)", "下午 (12:00-17:59)", "晚上 (18:
 
 const PROFILES_KEY = "yoga_journey_profiles_v3";
 const EXCLUDED_KEY_PREFIX = "yoga_journey_excluded_v3_";
+const ATT_OVERRIDE_PREFIX = "yoga_journey_att_v4_";
+const REWARD_PREFS_PREFIX = "yoga_journey_reward_v4_";
 const THEME_KEY = "yoga_journey_theme_v1";
 
-// Theme Management (Light / Dark Mode)
 function applyTheme(theme) {
   const t = theme === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", t);
@@ -1321,20 +958,14 @@ function applyTheme(theme) {
 (() => {
   let saved = null;
   try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
-  if (saved === "dark" || saved === "light") {
-    applyTheme(saved);
-  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    applyTheme("dark");
-  } else {
-    applyTheme("light");
-  }
+  if (saved === "dark" || saved === "light") applyTheme(saved);
+  else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) applyTheme("dark");
+  else applyTheme("light");
 })();
 
 function normalizeClassName(name) {
   const n = String(name || "").trim();
-  if (n.includes("肩頸解碼") || n.includes("上交叉") || n.includes("母親節限定") || n.includes("送給媽媽禮物")) {
-    return "Workshop";
-  }
+  if (n.includes("肩頸解碼") || n.includes("上交叉") || n.includes("母親節限定") || n.includes("送給媽媽禮物")) return "Workshop";
   return n;
 }
 
@@ -1366,9 +997,15 @@ function categorizeClass(name) {
   return "工作坊與特別活動";
 }
 
-function shortCatLabel(cat) {
-  return String(cat).split(" / ")[0];
+function inferDefaultAttendance(rec) {
+  if (rec.attendance && ATT_META[rec.attendance]) return rec.attendance;
+  const cat = normalizeCategory(rec.category);
+  const pkg = String(rec.package || "");
+  if (cat === "工作坊與特別活動" || pkg.toLowerCase().includes("workshop") || rec.className === "Workshop") return "ineligible";
+  return "unverified";
 }
+
+function shortCatLabel(cat) { return String(cat).split(" / ")[0]; }
 
 function parseBookingHistoryText(rawText) {
   const normalized = rawText.replace(/\r/g, "\n");
@@ -1386,6 +1023,9 @@ function parseBookingHistoryText(rawText) {
       const [, dd, mm, yyyy, dow, timeStr, cls, branch, instructor, lessons, credits, pkg] = pm;
       const hour = parseInt(timeStr.split(":")[0], 10);
       const slot = hour < 12 ? "上午 (06:00-11:59)" : (hour < 18 ? "下午 (12:00-17:59)" : "晚上 (18:00-23:59)");
+      const cleanName = normalizeClassName(cls.trim());
+      const cat = categorizeClass(cleanName);
+      const isW = (cat === "工作坊與特別活動") || pkg.toLowerCase().includes("workshop") || cleanName === "Workshop";
       parsed.push({
         id: parsed.length + 1,
         date: `${yyyy}-${mm}-${dd}`,
@@ -1395,17 +1035,46 @@ function parseBookingHistoryText(rawText) {
         dow,
         time: timeStr,
         timeSlot: slot,
-        className: normalizeClassName(cls.trim()),
-        category: categorizeClass(cls.trim()),
+        className: cleanName,
+        category: cat,
         branch: branch.trim(),
         instructor: instructor.trim(),
         lessonsDeducted: parseFloat(lessons),
         creditsDeducted: parseFloat(credits),
-        package: pkg.trim()
+        package: pkg.trim(),
+        attendance: isW ? "ineligible" : "unverified"
       });
     }
   }
   return parsed;
+}
+
+function parseOfficialAttendanceText(rawText) {
+  const keys = new Set();
+  const dates = [];
+  const reAmPm = /(\d{4}-\d{2}-\d{2})[,\s]+(\d{1,2}):(\d{2})(?::\d{2})?\s*(a\.?m\.?|p\.?m\.?)/gi;
+  for (const m of rawText.matchAll(reAmPm)) {
+    let h = parseInt(m[2], 10);
+    const min = m[3];
+    const ap = m[4].toLowerCase();
+    if (ap.startsWith("p") && h !== 12) h += 12;
+    if (ap.startsWith("a") && h === 12) h = 0;
+    keys.add(`${m[1]} ${String(h).padStart(2, "0")}:${min}`);
+    dates.push(m[1]);
+  }
+  const re24 = /(\d{4}-\d{2}-\d{2})[,\sT]+(\d{2}):(\d{2})(?!\s*[ap]\.?m)/gi;
+  for (const m of rawText.matchAll(re24)) {
+    keys.add(`${m[1]} ${m[2]}:${m[3]}`);
+    dates.push(m[1]);
+  }
+  const reDMY = /(\d{2})\s*-\s*(\d{2})\s*-\s*(\d{4})\s*(?:\([A-Za-z]{3}\))?\s*(\d{2}:\d{2})/g;
+  for (const m of rawText.matchAll(reDMY)) {
+    const d = `${m[3]}-${m[2]}-${m[1]}`;
+    keys.add(`${d} ${m[4]}`);
+    dates.push(d);
+  }
+  dates.sort();
+  return { keys, minDate: dates[0] || null, maxDate: dates[dates.length - 1] || null };
 }
 
 let customProfiles = [];
@@ -1414,14 +1083,16 @@ try {
   if (Array.isArray(saved)) {
     customProfiles = saved.map(p => ({
       ...p,
-      records: (p.records || []).map(r => ({ ...r, className: normalizeClassName(r.className), category: normalizeCategory(r.category) }))
+      records: (p.records || []).map(r => {
+        const cn = normalizeClassName(r.className);
+        const cat = normalizeCategory(r.category);
+        return { ...r, className: cn, category: cat, attendance: inferDefaultAttendance({ ...r, className: cn, category: cat }) };
+      })
     }));
   }
 } catch (_) {}
 
-function getAllProfiles() {
-  return [...EMBEDDED_PROFILES, ...customProfiles];
-}
+function getAllProfiles() { return [...EMBEDDED_PROFILES, ...customProfiles]; }
 
 let activeProfileId = getAllProfiles()[0] ? getAllProfiles()[0].id : null;
 let RAW_DATA = [];
@@ -1434,9 +1105,13 @@ let ALL_BRANCHES = [];
 let ALL_INSTRUCTORS = [];
 let ALL_PACKAGES = [];
 let excludedIds = new Set();
+let attOverrides = {};
+
+const rewardState = { vipBonus: DEFAULT_VIP_BONUS, includeUnverified: false, mode: "milestone", cart: {} };
 
 const state = {
   search: "",
+  attendances: new Set(ATT_ORDER),
   years: new Set(),
   months: new Set(),
   categories: new Set(),
@@ -1451,9 +1126,7 @@ const state = {
   secondaryTab: "branch"
 };
 
-function saveCustomProfiles() {
-  try { localStorage.setItem(PROFILES_KEY, JSON.stringify(customProfiles)); } catch (_) {}
-}
+function saveCustomProfiles() { try { localStorage.setItem(PROFILES_KEY, JSON.stringify(customProfiles)); } catch (_) {} }
 function loadExcludedFor(profileId) {
   excludedIds = new Set();
   if (!profileId) return;
@@ -1462,9 +1135,39 @@ function loadExcludedFor(profileId) {
     if (Array.isArray(arr)) excludedIds = new Set(arr);
   } catch (_) {}
 }
-function saveExcluded() {
-  if (!activeProfileId) return;
-  try { localStorage.setItem(EXCLUDED_KEY_PREFIX + activeProfileId, JSON.stringify([...excludedIds])); } catch (_) {}
+function saveExcluded() { if (activeProfileId) try { localStorage.setItem(EXCLUDED_KEY_PREFIX + activeProfileId, JSON.stringify([...excludedIds])); } catch (_) {} }
+function loadAttOverrides(profileId) {
+  attOverrides = {};
+  if (!profileId) return;
+  try {
+    const obj = JSON.parse(localStorage.getItem(ATT_OVERRIDE_PREFIX + profileId) || "{}");
+    if (obj && typeof obj === "object") attOverrides = obj;
+  } catch (_) {}
+}
+function saveAttOverrides() { if (activeProfileId) try { localStorage.setItem(ATT_OVERRIDE_PREFIX + activeProfileId, JSON.stringify(attOverrides)); } catch (_) {} }
+function loadRewardPrefs(profileId) {
+  const isEmbedded = EMBEDDED_PROFILES.some(p => p.id === profileId);
+  rewardState.vipBonus = isEmbedded ? DEFAULT_VIP_BONUS : 0;
+  rewardState.includeUnverified = !isEmbedded;
+  rewardState.mode = "milestone";
+  rewardState.cart = {};
+  if (!profileId) return;
+  try {
+    const obj = JSON.parse(localStorage.getItem(REWARD_PREFS_PREFIX + profileId) || "null");
+    if (obj && typeof obj === "object") {
+      if (typeof obj.vipBonus === "number") rewardState.vipBonus = obj.vipBonus;
+      if (typeof obj.includeUnverified === "boolean") rewardState.includeUnverified = obj.includeUnverified;
+      if (obj.mode === "milestone" || obj.mode === "cart") rewardState.mode = obj.mode;
+      if (obj.cart && typeof obj.cart === "object") rewardState.cart = obj.cart;
+    }
+  } catch (_) {}
+}
+function saveRewardPrefs() { if (activeProfileId) try { localStorage.setItem(REWARD_PREFS_PREFIX + activeProfileId, JSON.stringify(rewardState)); } catch (_) {} }
+
+function getEffectiveAttendance(r) {
+  const ov = attOverrides[r.id];
+  if (ov && ATT_META[ov]) return ov;
+  return r.attendance || "unverified";
 }
 
 function sortedUniqueByCount(arr, key) {
@@ -1477,8 +1180,14 @@ function loadProfile(profileId) {
   const all = getAllProfiles();
   const prof = all.find(p => p.id === profileId) || all[0] || null;
   activeProfileId = prof ? prof.id : null;
-  RAW_DATA = prof ? prof.records.map(r => ({ ...r, className: normalizeClassName(r.className), category: normalizeCategory(r.category) })) : [];
+  RAW_DATA = prof ? prof.records.map(r => {
+    const cn = normalizeClassName(r.className);
+    const cat = normalizeCategory(r.category);
+    return { ...r, className: cn, category: cat, attendance: inferDefaultAttendance({ ...r, className: cn, category: cat }) };
+  }) : [];
   loadExcludedFor(activeProfileId);
+  loadAttOverrides(activeProfileId);
+  loadRewardPrefs(activeProfileId);
 
   ALL_YEARS = [...new Set(RAW_DATA.map(r => r.year))].sort((a,b) => a - b);
   ALL_DATA_MONTHS = [...new Set(RAW_DATA.map(r => r.month))].sort();
@@ -1503,6 +1212,7 @@ function loadProfile(profileId) {
 
   state.search = "";
   document.getElementById("searchInput").value = "";
+  state.attendances = new Set(ATT_ORDER);
   state.years = new Set(ALL_YEARS);
   state.months = new Set(ALL_DATA_MONTHS);
   state.categories = new Set(ALL_CATEGORIES);
@@ -1520,28 +1230,27 @@ function loadProfile(profileId) {
 function renderProfileSelect() {
   const sel = document.getElementById("profileSelect");
   const all = getAllProfiles();
-  if (!all.length) {
-    sel.innerHTML = `<option value="">尚未匯入紀錄 / No Data</option>`;
-    return;
-  }
+  if (!all.length) { sel.innerHTML = `<option value="">尚未匯入紀錄 / No Data</option>`; return; }
   sel.innerHTML = all.map(p =>
     `<option value="${escapeHtml(p.id)}" ${p.id === activeProfileId ? "selected" : ""}>${escapeHtml(p.name)} (${p.records.length} 堂)</option>`
   ).join("");
 }
 
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
-}
-
-function countBy(arr, key) {
+function escapeHtml(str) { return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s])); }
+function countBy(arr, keyFn) {
   const m = new Map();
-  for (const r of arr) m.set(r[key], (m.get(r[key]) || 0) + 1);
+  for (const r of arr) {
+    const k = typeof keyFn === "function" ? keyFn(r) : r[keyFn];
+    m.set(k, (m.get(k) || 0) + 1);
+  }
   return m;
 }
 
 function getFilterMatched() {
   const q = state.search.trim().toLowerCase();
   return RAW_DATA.filter(r => {
+    const att = getEffectiveAttendance(r);
+    if (!state.attendances.has(att)) return false;
     if (!state.years.has(r.year)) return false;
     if (!state.months.has(r.month)) return false;
     if (!state.categories.has(r.category)) return false;
@@ -1552,7 +1261,7 @@ function getFilterMatched() {
     if (!state.dows.has(r.dow)) return false;
     if (!state.timeSlots.has(r.timeSlot)) return false;
     if (q) {
-      const hay = `${r.date} ${r.className} ${r.category} ${r.branch} ${r.instructor} ${r.package}`.toLowerCase();
+      const hay = `${r.date} ${r.className} ${r.category} ${r.branch} ${r.instructor} ${r.package} ${ATT_META[att].label}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1586,6 +1295,7 @@ function renderChecklist(containerId, items, stateSet, labelFn, countMap, isNume
 }
 
 function renderFilters() {
+  renderChecklist("filterAttendances", ATT_ORDER, state.attendances, a => ATT_META[a].label, countBy(RAW_DATA, r => getEffectiveAttendance(r)));
   renderChecklist("filterYears", ALL_YEARS, state.years, y => `${y} 年`, countBy(RAW_DATA, "year"), true);
   renderChecklist("filterMonths", ALL_DATA_MONTHS, state.months, m => m, countBy(RAW_DATA, "month"));
   renderChecklist("filterCategories", ALL_CATEGORIES, state.categories, c => shortCatLabel(c), countBy(RAW_DATA, "category"));
@@ -1598,9 +1308,7 @@ function renderFilters() {
   renderChecklist("filterTimeSlots", SLOT_ORDER, state.timeSlots, s => s, countBy(RAW_DATA, "timeSlot"));
 
   const qBtns = document.getElementById("quickYearButtons");
-  qBtns.innerHTML = ALL_YEARS.map(y =>
-    `<button class="btn-sm lime-pill" data-quick-year="${y}">只選 ${y} 月份</button>`
-  ).join("");
+  qBtns.innerHTML = ALL_YEARS.map(y => `<button class="btn-sm lime-pill" data-quick-year="${y}">只選 ${y} 月份</button>`).join("");
   qBtns.querySelectorAll("[data-quick-year]").forEach(btn => {
     btn.addEventListener("click", () => {
       const y = Number(btn.dataset.quickYear);
@@ -1611,12 +1319,157 @@ function renderFilters() {
   });
 }
 
+function renderRewardCalculator() {
+  document.getElementById("vipTierSelect").value = String(rewardState.vipBonus);
+  document.getElementById("includeUnverifiedStamps").checked = rewardState.includeUnverified;
+  document.getElementById("btnModeMilestone").classList.toggle("active", rewardState.mode === "milestone");
+  document.getElementById("btnModeCart").classList.toggle("active", rewardState.mode === "cart");
+
+  const promoRows = RAW_DATA.filter(r => !excludedIds.has(r.id) && r.date >= PROMO_START && r.date <= PROMO_END);
+  let cConfirmed = 0, cUnverified = 0, cAbsent = 0, cIneligible = 0;
+  for (const r of promoRows) {
+    const a = getEffectiveAttendance(r);
+    if (a === "confirmed") cConfirmed++;
+    else if (a === "unverified") cUnverified++;
+    else if (a === "absent") cAbsent++;
+    else cIneligible++;
+  }
+
+  const eligibleClasses = cConfirmed + (rewardState.includeUnverified ? cUnverified : 0);
+  const totalStamps = eligibleClasses + rewardState.vipBonus;
+
+  const now = new Date();
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const endDate = new Date(2026, 11, 31);
+  const diffDays = Math.ceil((endDate - todayMidnight) / 86400000);
+  const daysLeftText = diffDays > 0 ? `餘 ${diffDays} 天` : (diffDays === 0 ? "今天截止" : "活動已結束");
+
+  let topUnlocked = null;
+  let nextTier = null;
+  for (const t of REWARD_TIERS) {
+    if (totalStamps >= t.stamps) topUnlocked = t;
+    else if (!nextTier) nextTier = t;
+  }
+
+  document.getElementById("rsTotalStamps").textContent = `${totalStamps} 個`;
+  document.getElementById("rsStampsFormula").textContent =
+    `${eligibleClasses} 堂${rewardState.includeUnverified && cUnverified ? ` (含${cUnverified}待核實)` : ""} + ${rewardState.vipBonus} 會員額外`;
+  document.getElementById("rsConfirmed").textContent = `${cConfirmed} 堂`;
+  document.getElementById("rsPromoScope").textContent = `活動期預約共 ${promoRows.length} 堂`;
+  document.getElementById("rsTopTier").textContent = topUnlocked ? `${topUnlocked.stamps} 印花` : "未達 10 印花";
+  document.getElementById("rsNextNeed").textContent = nextTier
+    ? `距離 ${nextTier.stamps} 印花（${nextTier.title}）還欠 ${nextTier.stamps - totalStamps} 堂`
+    : `已超越最高 88 印花門檻（多出 ${totalStamps - 88} 個）`;
+  document.getElementById("rsDaysLeft").textContent = daysLeftText;
+  document.getElementById("rsAuditMini").textContent = `❌ 缺席 ${cAbsent} 堂 · 🚫 不計 ${cIneligible} 堂`;
+
+  const pct88 = Math.min(100, (totalStamps / 88) * 100);
+  document.getElementById("rewardProgressFill").style.width = `${pct88.toFixed(1)}%`;
+  document.getElementById("rewardProgressRight").textContent =
+    totalStamps >= 88 ? `${totalStamps} / 88（100% 已達最高門檻 🎉）` : `${totalStamps} / 88（還欠 ${88 - totalStamps} 堂）`;
+
+  document.getElementById("auditSummaryText").textContent =
+    `活動期對帳（2026-03-01～12-31）：預約 ${promoRows.length} ＝ ✅ 已確認出席 ${cConfirmed} ＋ ❓ 待核實 ${cUnverified} ＋ ❌ 缺席/未點名 ${cAbsent} ＋ 🚫 Workshop不計 ${cIneligible}`;
+
+  const grid = document.getElementById("rewardTiersGrid");
+  const cartBanner = document.getElementById("rewardCartBanner");
+
+  if (rewardState.mode === "milestone") {
+    cartBanner.classList.add("hidden");
+    grid.innerHTML = REWARD_TIERS.map(t => {
+      const ok = totalStamps >= t.stamps;
+      const need = t.stamps - totalStamps;
+      return `
+        <div class="tier-card ${ok ? "unlocked" : ""}">
+          <div class="tier-top">
+            <span class="tier-stamps num">${t.stamps} 印花</span>
+            <span class="tag" style="background:${ok ? "rgba(132,204,22,0.22)" : "rgba(255,90,95,0.16)"}; color:${ok ? "var(--lime-deep)" : "var(--coral-deep)"};">
+              ${ok ? "✅ 已達標" : `還欠 ${need} 堂`}
+            </span>
+          </div>
+          <div class="tier-name">${escapeHtml(t.title)}</div>
+          <div class="tier-note">${escapeHtml(t.en)}${t.note ? ` · ${escapeHtml(t.note)}` : ""}</div>
+        </div>
+      `;
+    }).join("");
+  } else {
+    let neededTotal = 0;
+    const pickedParts = [];
+    for (const t of REWARD_TIERS) {
+      const q = Number(rewardState.cart[t.stamps] || 0);
+      if (q > 0) {
+        neededTotal += t.stamps * q;
+        pickedParts.push(`${t.title} ×${q}`);
+      }
+    }
+    grid.innerHTML = REWARD_TIERS.map(t => {
+      const q = Number(rewardState.cart[t.stamps] || 0);
+      return `
+        <div class="tier-card ${q > 0 ? "selected-cart" : ""}">
+          <div class="tier-top">
+            <span class="tier-stamps num">${t.stamps} 印花</span>
+            <div class="qty-ctrl">
+              <button class="qty-btn" data-cart-dec="${t.stamps}" title="減少">−</button>
+              <span class="num" style="min-width:18px; text-align:center; font-weight:800;">${q}</span>
+              <button class="qty-btn" data-cart-inc="${t.stamps}" title="增加">+</button>
+            </div>
+          </div>
+          <div class="tier-name">${escapeHtml(t.title)}</div>
+          <div class="tier-note">${escapeHtml(t.en)}${t.note ? ` · ${escapeHtml(t.note)}` : ""}</div>
+        </div>
+      `;
+    }).join("");
+
+    grid.querySelectorAll("[data-cart-inc]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.cartInc;
+        rewardState.cart[k] = Number(rewardState.cart[k] || 0) + 1;
+        saveRewardPrefs();
+        renderRewardCalculator();
+      });
+    });
+    grid.querySelectorAll("[data-cart-dec]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.cartDec;
+        const cur = Number(rewardState.cart[k] || 0);
+        if (cur > 0) rewardState.cart[k] = cur - 1;
+        saveRewardPrefs();
+        renderRewardCalculator();
+      });
+    });
+
+    cartBanner.classList.remove("hidden");
+    if (neededTotal === 0) {
+      cartBanner.className = "cart-banner ok";
+      cartBanner.innerHTML = `<span>請按上方 <strong>+</strong> 選擇你想換領的禮物組合，系統會即時算出總需印花及還欠幾堂！</span>`;
+    } else if (totalStamps >= neededTotal) {
+      cartBanner.className = "cart-banner ok";
+      cartBanner.innerHTML = `
+        <span>✅ <strong>足夠換領！</strong> 已選：${escapeHtml(pickedParts.join(" + "))}（共需 ${neededTotal} 印花｜現有 ${totalStamps}｜剩餘 <strong>${totalStamps - neededTotal}</strong> 印花）</span>
+        <button class="btn-sm no-print" id="btnClearCart">清空組合</button>
+      `;
+    } else {
+      const gap = neededTotal - totalStamps;
+      cartBanner.className = "cart-banner need";
+      cartBanner.innerHTML = `
+        <span>⏳ <strong>還欠 ${gap} 堂！</strong> 已選：${escapeHtml(pickedParts.join(" + "))}（共需 ${neededTotal} 印花｜現有 ${totalStamps}｜尚欠 <strong>${gap}</strong> 個印花）</span>
+        <button class="btn-sm no-print" id="btnClearCart">清空組合</button>
+      `;
+    }
+    const clrBtn = document.getElementById("btnClearCart");
+    if (clrBtn) {
+      clrBtn.addEventListener("click", () => {
+        rewardState.cart = {};
+        saveRewardPrefs();
+        renderRewardCalculator();
+      });
+    }
+  }
+}
+
 function renderBarList(containerId, entries, total, colorFn) {
   const el = document.getElementById(containerId);
-  if (!entries.length) {
-    el.innerHTML = `<div class="sub-label">目前條件下無課堂紀錄 / No matching classes</div>`;
-    return;
-  }
+  if (!entries.length) { el.innerHTML = `<div class="sub-label">目前條件下無課堂紀錄 / No matching classes</div>`; return; }
   const maxVal = Math.max(...entries.map(e => e.count), 1);
   el.innerHTML = entries.map(e => {
     const pct = total ? (e.count / total * 100).toFixed(1) : "0.0";
@@ -1647,16 +1500,17 @@ function renderAll() {
   document.querySelector(".container").classList.toggle("empty-mode", !hasRecords);
 
   if (!hasRecords) {
-    document.getElementById("headerSubtitle").textContent = "數據來源：課堂預約歷史 · 請按右上角「+ 匯入紀錄」貼上紀錄";
+    document.getElementById("headerSubtitle").textContent = "數據來源：課堂預約歷史 · 請按右上角「+ 匯入預約」貼上紀錄";
     return;
   }
 
   const datesSorted = [...RAW_DATA.map(r => r.date)].sort();
   const activeProf = getAllProfiles().find(p => p.id === activeProfileId);
   document.getElementById("headerSubtitle").textContent =
-    `${activeProf ? activeProf.name + " · " : ""}${datesSorted[0]} 至 ${datesSorted[datesSorted.length - 1]}（共 ${RAW_DATA.length} 堂）· 數據來源：課堂預約歷史`;
+    `${activeProf ? activeProf.name + " · " : ""}${datesSorted[0]} 至 ${datesSorted[datesSorted.length - 1]}（共 ${RAW_DATA.length} 筆）· 數據來源：課堂預約歷史及官方出席核對`;
 
   renderFilters();
+  renderRewardCalculator();
 
   const matched = getFilterMatched();
   const active = matched.filter(r => !excludedIds.has(r.id));
@@ -1690,18 +1544,13 @@ function renderAll() {
   }
 
   document.getElementById("kpiTotal").textContent = `${total} 堂`;
-  document.getElementById("kpiTotalSub").textContent =
-    `佔全部 ${RAW_DATA.length} 堂的 ${(total / RAW_DATA.length * 100).toFixed(1)}%`;
+  document.getElementById("kpiTotalSub").textContent = `佔全部 ${RAW_DATA.length} 筆的 ${(total / RAW_DATA.length * 100).toFixed(1)}%`;
   document.getElementById("kpiCredits").textContent = Number(totalCredits.toFixed(1));
-  document.getElementById("kpiCreditsSub").textContent =
-    total ? `平均每堂 ${(totalCredits / total).toFixed(2)} 點數` : "平均每堂 0 點數";
+  document.getElementById("kpiCreditsSub").textContent = total ? `平均每堂 ${(totalCredits / total).toFixed(2)} 點數` : "平均每堂 0 點數";
   document.getElementById("kpiDays").textContent = `${activeDays} 天`;
-  document.getElementById("kpiMultiDays").textContent =
-    `其中 ${multiDays} 天連上 2 堂以上${topDay ? `（單日最高 ${topDay[1]} 堂）` : ""}`;
-  document.getElementById("kpiAvgMonth").textContent =
-    activeMonthsCount ? `${(total / activeMonthsCount).toFixed(1)} 堂` : "0 堂";
-  document.getElementById("kpiPeakMonth").textContent =
-    peakMonth ? `最高月份：${peakMonth[0]}（${peakMonth[1]} 堂）` : "最高月份：-";
+  document.getElementById("kpiMultiDays").textContent = `其中 ${multiDays} 天連上 2 堂以上${topDay ? `（單日最高 ${topDay[1]} 堂）` : ""}`;
+  document.getElementById("kpiAvgMonth").textContent = activeMonthsCount ? `${(total / activeMonthsCount).toFixed(1)} 堂` : "0 堂";
+  document.getElementById("kpiPeakMonth").textContent = peakMonth ? `最高月份：${peakMonth[0]}（${peakMonth[1]} 堂）` : "最高月份：-";
 
   // YEAR SUMMARY
   const yearBody = document.getElementById("yearSummaryBody");
@@ -1759,9 +1608,7 @@ function renderAll() {
 
   const displayMonths = state.showZeroMonths ? ALL_CONTINUOUS_MONTHS : ALL_DATA_MONTHS;
   const monthCounts = displayMonths.map(m => ({
-    month: m,
-    year: Number(m.split("-")[0]),
-    recs: active.filter(r => r.month === m)
+    month: m, year: Number(m.split("-")[0]), recs: active.filter(r => r.month === m)
   }));
   const maxMonthVal = Math.max(...monthCounts.map(x => x.recs.length), 1);
 
@@ -1833,23 +1680,20 @@ function renderAll() {
 
   // CATEGORIES
   const catEntries = [...countBy(active, "category").entries()]
-    .sort((a,b) => b[1] - a[1])
-    .map(([k, v]) => ({ label: k, count: v, key: k }));
+    .sort((a,b) => b[1] - a[1]).map(([k, v]) => ({ label: k, count: v, key: k }));
   renderBarList("categoryBars", catEntries, total, e => CAT_COLORS[e.key] || "#ff5a5f");
 
   // EXACT CLASS NAMES
   const classEntriesAll = [...countBy(active, "className").entries()]
-    .sort((a,b) => b[1] - a[1])
-    .map(([k, v]) => {
+    .sort((a,b) => b[1] - a[1]).map(([k, v]) => {
       const sample = active.find(r => r.className === k);
       return { label: k, count: v, category: sample ? sample.category : "" };
     });
   const classEntries = state.showAllClasses ? classEntriesAll : classEntriesAll.slice(0, 15);
   renderBarList("classNameBars", classEntries, total, e => CAT_COLORS[e.category] || "#84cc16");
   const toggleBtn = document.getElementById("btnToggleAllClasses");
-  if (classEntriesAll.length <= 15) {
-    toggleBtn.classList.add("hidden");
-  } else {
+  if (classEntriesAll.length <= 15) toggleBtn.classList.add("hidden");
+  else {
     toggleBtn.classList.remove("hidden");
     toggleBtn.textContent = state.showAllClasses ? "只顯示前 15 項" : `顯示全部 ${classEntriesAll.length} 種課堂`;
   }
@@ -1870,7 +1714,7 @@ function renderAll() {
   // INSIGHTS
   const insightsEl = document.getElementById("insightsBox");
   if (total === 0) {
-    insightsEl.innerHTML = `<div class="insight-box coral-accent"><strong>沒有符合條件的課堂</strong>請在左欄重新勾選年份、月份或課堂類型。</div>`;
+    insightsEl.innerHTML = `<div class="insight-box coral-accent"><strong>沒有符合條件的課堂</strong>請在左欄重新勾選出席狀態、年份、月份或課堂類型。</div>`;
   } else {
     const topCat = catEntries[0];
     const topCls = classEntriesAll[0];
@@ -1880,28 +1724,11 @@ function renderAll() {
     const wkndPct = (wknd / total * 100).toFixed(1);
     const reformCnt = active.filter(r => r.category.includes("Reformer")).length;
     const stretchRelaxCnt = active.filter(r => r.category.includes("Stretch") || r.category.includes("Recovery")).length;
-
     const boxes = [
-      {
-        cls: "coral-accent",
-        title: "主力課堂類型 / Top Focus",
-        body: `最常上的是「${shortCatLabel(topCat.label)}」（${topCat.count} 堂，${(topCat.count/total*100).toFixed(1)}%），單一最愛課堂為「${topCls.label}」（${topCls.count} 堂）。`
-      },
-      {
-        cls: "lime-accent",
-        title: "運動結構平衡 / Training Mix",
-        body: `Stretch & Recovery 共 ${stretchRelaxCnt} 堂（${(stretchRelaxCnt/total*100).toFixed(1)}%），Reformer 共 ${reformCnt} 堂（${(reformCnt/total*100).toFixed(1)}%），剛柔並重。`
-      },
-      {
-        cls: "coral-accent",
-        title: "上堂節奏與連堂習慣 / Pace & Back-to-Back",
-        body: `週末（六、日）佔 ${wknd} 堂（${wkndPct}%）；在 ${activeDays} 個上堂日中，有 ${multiDays} 天連踩 2 堂或以上${topDay ? `（最高單日 ${topDay[0]} 上 ${topDay[1]} 堂）` : ""}。`
-      },
-      {
-        cls: "lime-accent",
-        title: "常用分店與導師 / Favorite Studio & Teacher",
-        body: `最常去「${topBranch[0]}」（${topBranch[1]} 堂，${(topBranch[1]/total*100).toFixed(1)}%），最常跟隨導師為「${topInst[0]}」（${topInst[1]} 堂，${(topInst[1]/total*100).toFixed(1)}%）。`
-      }
+      { cls: "coral-accent", title: "主力課堂類型 / Top Focus", body: `最常上的是「${shortCatLabel(topCat.label)}」（${topCat.count} 堂，${(topCat.count/total*100).toFixed(1)}%），單一最愛課堂為「${topCls.label}」（${topCls.count} 堂）。` },
+      { cls: "lime-accent", title: "運動結構平衡 / Training Mix", body: `Stretch & Recovery 共 ${stretchRelaxCnt} 堂（${(stretchRelaxCnt/total*100).toFixed(1)}%），Reformer 共 ${reformCnt} 堂（${(reformCnt/total*100).toFixed(1)}%），剛柔並重。` },
+      { cls: "coral-accent", title: "上堂節奏與連堂習慣 / Pace & Back-to-Back", body: `週末（六、日）佔 ${wknd} 堂（${wkndPct}%）；在 ${activeDays} 個上堂日中，有 ${multiDays} 天連踩 2 堂或以上${topDay ? `（最高單日 ${topDay[0]} 上 ${topDay[1]} 堂）` : ""}。` },
+      { cls: "lime-accent", title: "常用分店與導師 / Favorite Studio & Teacher", body: `最常去「${topBranch[0]}」（${topBranch[1]} 堂，${(topBranch[1]/total*100).toFixed(1)}%），最常跟隨導師為「${topInst[0]}」（${topInst[1]} 堂，${(topInst[1]/total*100).toFixed(1)}%）。` }
     ];
     insightsEl.innerHTML = boxes.map(b => `<div class="insight-box ${b.cls}"><strong>${escapeHtml(b.title)}</strong>${escapeHtml(b.body)}</div>`).join("");
   }
@@ -1912,14 +1739,17 @@ function renderAll() {
   const recBody = document.getElementById("recordsBody");
   recBody.innerHTML = matched.map(r => {
     const isExcluded = excludedIds.has(r.id);
+    const att = getEffectiveAttendance(r);
     const col = CAT_COLORS[r.category] || "#ff5a5f";
     let textCol = col;
     if (!isDark && (col === "#84cc16" || col === "#a3e635")) textCol = "#3f6212";
     if (isDark && (col === "#84cc16" || col === "#a3e635")) textCol = "#bef264";
     if (isDark && col === "#ff5a5f") textCol = "#ff857d";
+    const attOpts = ATT_ORDER.map(k => `<option value="${k}" ${k === att ? "selected" : ""}>${ATT_META[k].label}</option>`).join("");
     return `
-      <tr class="${isExcluded ? "excluded" : ""}">
+      <tr class="${isExcluded ? "excluded" : ""} ${att === "absent" ? "row-absent" : ""}">
         <td class="col-check"><input type="checkbox" class="row-cb" data-id="${r.id}" ${isExcluded ? "" : "checked"} style="accent-color:var(--coral); width:15px; height:15px; cursor:pointer;" /></td>
+        <td><select class="att-select ${ATT_META[att].cls}" data-att-id="${r.id}">${attOpts}</select></td>
         <td class="num" style="white-space:nowrap;">${r.date} (${DOW_ZH[r.dow] || r.dow})</td>
         <td class="num">${r.time}</td>
         <td><strong>${escapeHtml(r.className)}</strong></td>
@@ -1931,6 +1761,7 @@ function renderAll() {
       </tr>
     `;
   }).join("");
+
   recBody.querySelectorAll(".row-cb").forEach(cb => {
     cb.addEventListener("change", () => {
       const id = Number(cb.dataset.id);
@@ -1940,50 +1771,52 @@ function renderAll() {
       renderAll();
     });
   });
+  recBody.querySelectorAll(".att-select").forEach(sel => {
+    sel.addEventListener("change", () => {
+      const id = Number(sel.dataset.attId);
+      attOverrides[id] = sel.value;
+      saveAttOverrides();
+      renderAll();
+    });
+  });
 }
 
 // Event Wiring
 document.getElementById("btnToggleTheme").addEventListener("click", () => {
-  const cur = document.documentElement.getAttribute("data-theme");
-  applyTheme(cur === "dark" ? "light" : "dark");
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
   renderAll();
 });
-
-document.getElementById("profileSelect").addEventListener("change", e => {
-  if (e.target.value) loadProfile(e.target.value);
+document.getElementById("profileSelect").addEventListener("change", e => { if (e.target.value) loadProfile(e.target.value); });
+document.getElementById("vipTierSelect").addEventListener("change", e => { rewardState.vipBonus = Number(e.target.value); saveRewardPrefs(); renderRewardCalculator(); });
+document.getElementById("includeUnverifiedStamps").addEventListener("change", e => { rewardState.includeUnverified = e.target.checked; saveRewardPrefs(); renderRewardCalculator(); });
+document.getElementById("btnModeMilestone").addEventListener("click", () => { rewardState.mode = "milestone"; saveRewardPrefs(); renderRewardCalculator(); });
+document.getElementById("btnModeCart").addEventListener("click", () => { rewardState.mode = "cart"; saveRewardPrefs(); renderRewardCalculator(); });
+document.getElementById("btnAttConfirmedOnly").addEventListener("click", () => { state.attendances = new Set(["confirmed"]); renderAll(); });
+document.getElementById("btnAttAbsentOnly").addEventListener("click", () => { state.attendances = new Set(["absent"]); renderAll(); });
+document.getElementById("btnJumpAbsent").addEventListener("click", () => {
+  state.attendances = new Set(["absent"]);
+  renderAll();
+  document.getElementById("detailedLogCard").scrollIntoView({ behavior: "smooth" });
 });
 
 document.querySelectorAll("[data-select-all]").forEach(btn => {
   btn.addEventListener("click", () => {
-    const k = btn.dataset.selectAll;
     const univ = {
-      years: ALL_YEARS, months: ALL_DATA_MONTHS, categories: ALL_CATEGORIES,
+      attendances: ATT_ORDER, years: ALL_YEARS, months: ALL_DATA_MONTHS, categories: ALL_CATEGORIES,
       classNames: ALL_CLASSNAMES, branches: ALL_BRANCHES, instructors: ALL_INSTRUCTORS,
       packages: ALL_PACKAGES, dows: DOW_ORDER, timeSlots: SLOT_ORDER
     };
-    state[k] = new Set(univ[k]);
+    state[btn.dataset.selectAll] = new Set(univ[btn.dataset.selectAll]);
     renderAll();
   });
 });
 document.querySelectorAll("[data-clear-all]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    state[btn.dataset.clearAll] = new Set();
-    renderAll();
-  });
+  btn.addEventListener("click", () => { state[btn.dataset.clearAll] = new Set(); renderAll(); });
 });
 
-document.getElementById("searchInput").addEventListener("input", e => {
-  state.search = e.target.value;
-  renderAll();
-});
-document.getElementById("toggleZeroMonths").addEventListener("change", e => {
-  state.showZeroMonths = e.target.checked;
-  renderAll();
-});
-document.getElementById("btnToggleAllClasses").addEventListener("click", () => {
-  state.showAllClasses = !state.showAllClasses;
-  renderAll();
-});
+document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; renderAll(); });
+document.getElementById("toggleZeroMonths").addEventListener("change", e => { state.showZeroMonths = e.target.checked; renderAll(); });
+document.getElementById("btnToggleAllClasses").addEventListener("click", () => { state.showAllClasses = !state.showAllClasses; renderAll(); });
 
 ["tabBranch", "tabInstructor", "tabDow"].forEach(id => {
   document.getElementById(id).addEventListener("click", () => {
@@ -1995,37 +1828,21 @@ document.getElementById("btnToggleAllClasses").addEventListener("click", () => {
   });
 });
 
-document.getElementById("btnCheckVisible").addEventListener("click", () => {
-  for (const r of getFilterMatched()) excludedIds.delete(r.id);
-  saveExcluded();
-  renderAll();
-});
-document.getElementById("btnUncheckVisible").addEventListener("click", () => {
-  for (const r of getFilterMatched()) excludedIds.add(r.id);
-  saveExcluded();
-  renderAll();
-});
-document.getElementById("btnClearManualExclusions").addEventListener("click", () => {
-  excludedIds.clear();
-  saveExcluded();
-  renderAll();
-});
-document.getElementById("btnResetAll").addEventListener("click", () => {
-  if (!RAW_DATA.length) return;
-  excludedIds.clear();
-  saveExcluded();
-  loadProfile(activeProfileId);
-});
+document.getElementById("btnCheckVisible").addEventListener("click", () => { for (const r of getFilterMatched()) excludedIds.delete(r.id); saveExcluded(); renderAll(); });
+document.getElementById("btnUncheckVisible").addEventListener("click", () => { for (const r of getFilterMatched()) excludedIds.add(r.id); saveExcluded(); renderAll(); });
+document.getElementById("btnClearManualExclusions").addEventListener("click", () => { excludedIds.clear(); saveExcluded(); renderAll(); });
+document.getElementById("btnResetAll").addEventListener("click", () => { if (!RAW_DATA.length) return; excludedIds.clear(); saveExcluded(); loadProfile(activeProfileId); });
 
 document.getElementById("btnExportCsv").addEventListener("click", () => {
   const active = getFilterMatched().filter(r => !excludedIds.has(r.id));
   if (!active.length) return;
-  const headers = ["日期","年份","月份","星期","時間","時段","課堂名稱","類型分類","分店","導師","扣堂數","扣點數","使用套票"];
+  const headers = ["出席狀態","日期","年份","月份","星期","時間","時段","課堂名稱","類型分類","分店","導師","扣堂數","扣點數","使用套票"];
   const esc = v => `"${String(v).replace(/"/g, '""')}"`;
   const lines = [headers.map(esc).join(",")];
   for (const r of active) {
+    const att = getEffectiveAttendance(r);
     lines.push([
-      r.date, r.year, r.month, r.dow, r.time, r.timeSlot,
+      ATT_META[att].short, r.date, r.year, r.month, r.dow, r.time, r.timeSlot,
       r.className, r.category, r.branch, r.instructor,
       r.lessonsDeducted, r.creditsDeducted, r.package
     ].map(esc).join(","));
@@ -2035,17 +1852,17 @@ document.getElementById("btnExportCsv").addEventListener("click", () => {
   const a = document.createElement("a");
   const prof = getAllProfiles().find(p => p.id === activeProfileId);
   const asciiSlug = prof ? prof.name.replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").toLowerCase() : "";
-  const slug = asciiSlug || "export";
   a.href = url;
-  a.download = `yoga-learning-analytics-${slug}-${active.length}.csv`;
+  a.download = `yoga-learning-analytics-${asciiSlug || "export"}-${active.length}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 });
 
-// Download Clean Shareable HTML
 document.getElementById("btnDownloadBlank").addEventListener("click", () => {
   const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-  const cleaned = docHtml.replace(/const EMBEDDED_PROFILES = \[[\s\S]*?\];/, "const EMBEDDED_PROFILES = [];");
+  const cleaned = docHtml
+    .replace(/const EMBEDDED_PROFILES = \[[\s\S]*?\];/, "const EMBEDDED_PROFILES = [];")
+    .replace(/const DEFAULT_VIP_BONUS = \d+;/, "const DEFAULT_VIP_BONUS = 0;");
   const blob = new Blob([cleaned], { type: "text/html;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -2053,6 +1870,51 @@ document.getElementById("btnDownloadBlank").addEventListener("click", () => {
   a.download = "yoga-learning-analytics-share-blank.html";
   a.click();
   URL.revokeObjectURL(url);
+});
+
+// Reconcile Modal
+const recModalEl = document.getElementById("reconcileModal");
+const recStatusEl = document.getElementById("reconcileStatus");
+function openReconcileModal() {
+  recStatusEl.textContent = "";
+  recStatusEl.className = "status-msg";
+  document.getElementById("reconcileText").value = "";
+  recModalEl.classList.remove("hidden");
+}
+function closeReconcileModal() { recModalEl.classList.add("hidden"); }
+document.getElementById("btnOpenReconcile").addEventListener("click", openReconcileModal);
+document.getElementById("btnOpenReconcileInline").addEventListener("click", openReconcileModal);
+document.getElementById("btnCloseReconcile").addEventListener("click", closeReconcileModal);
+recModalEl.addEventListener("click", e => { if (e.target === recModalEl) closeReconcileModal(); });
+
+document.getElementById("btnRunReconcile").addEventListener("click", () => {
+  if (!RAW_DATA.length) return;
+  const parsed = parseOfficialAttendanceText(document.getElementById("reconcileText").value);
+  if (!parsed.keys.size) {
+    recStatusEl.textContent = "未能辨識日期與時間，請貼上包含 YYYY-MM-DD 與時間的出席紀錄。";
+    recStatusEl.className = "status-msg err";
+    return;
+  }
+  let matchedCnt = 0, absentCnt = 0, ineligibleCnt = 0;
+  for (const r of RAW_DATA) {
+    if (r.date < parsed.minDate || r.date > parsed.maxDate) continue;
+    const isW = (r.category === "工作坊與特別活動") || String(r.package || "").toLowerCase().includes("workshop") || r.className === "Workshop";
+    if (isW) { attOverrides[r.id] = "ineligible"; ineligibleCnt++; }
+    else if (parsed.keys.has(`${r.date} ${r.time}`)) { attOverrides[r.id] = "confirmed"; matchedCnt++; }
+    else { attOverrides[r.id] = "absent"; absentCnt++; }
+  }
+  saveAttOverrides();
+  recStatusEl.textContent = `核對完成（${parsed.minDate}～${parsed.maxDate}）：✅ 已確認出席 ${matchedCnt} 堂｜❌ 缺席/未點名 ${absentCnt} 堂｜🚫 條款不計 ${ineligibleCnt} 堂`;
+  recStatusEl.className = "status-msg ok";
+  renderAll();
+});
+
+document.getElementById("btnResetAttendanceOverrides").addEventListener("click", () => {
+  attOverrides = {};
+  saveAttOverrides();
+  recStatusEl.textContent = "已重設所有手動／比對覆蓋的出席狀態。";
+  recStatusEl.className = "status-msg ok";
+  renderAll();
 });
 
 // Import Modal
@@ -2063,13 +1925,10 @@ function openImportModal() {
   statusEl.className = "status-msg";
   document.getElementById("importName").value = "";
   document.getElementById("importText").value = "";
-  const isCustom = customProfiles.some(p => p.id === activeProfileId);
-  document.getElementById("btnDeleteCurrentProfile").classList.toggle("hidden", !isCustom);
+  document.getElementById("btnDeleteCurrentProfile").classList.toggle("hidden", !customProfiles.some(p => p.id === activeProfileId));
   modalEl.classList.remove("hidden");
 }
-function closeImportModal() {
-  modalEl.classList.add("hidden");
-}
+function closeImportModal() { modalEl.classList.add("hidden"); }
 document.getElementById("btnOpenImport").addEventListener("click", openImportModal);
 document.getElementById("btnHeroImport").addEventListener("click", openImportModal);
 document.getElementById("btnCloseImport").addEventListener("click", closeImportModal);
@@ -2077,18 +1936,13 @@ modalEl.addEventListener("click", e => { if (e.target === modalEl) closeImportMo
 
 document.getElementById("btnRunImport").addEventListener("click", () => {
   const name = document.getElementById("importName").value.trim() || `成員 ${customProfiles.length + 1}`;
-  const raw = document.getElementById("importText").value;
-  const parsed = parseBookingHistoryText(raw);
+  const parsed = parseBookingHistoryText(document.getElementById("importText").value);
   if (!parsed.length) {
     statusEl.textContent = "未能辨識任何課堂紀錄，請確認已完整複製「課堂預約歷史」頁面的文字。";
     statusEl.className = "status-msg err";
     return;
   }
-  const newProf = {
-    id: "custom_" + Date.now(),
-    name,
-    records: parsed
-  };
+  const newProf = { id: "custom_" + Date.now(), name, records: parsed };
   customProfiles.push(newProf);
   saveCustomProfiles();
   statusEl.textContent = `成功解析 ${parsed.length} 堂紀錄！`;
@@ -2107,8 +1961,7 @@ document.getElementById("btnDeleteCurrentProfile").addEventListener("click", () 
   closeImportModal();
 });
 
-
-// Print Modal & Print Metadata
+// Print Modal
 const printModalEl = document.getElementById("printModal");
 function updatePrintHeader() {
   const activeProf = getAllProfiles().find(p => p.id === activeProfileId);
@@ -2120,30 +1973,23 @@ function updatePrintHeader() {
   const today = new Date().toISOString().slice(0, 10);
   document.getElementById("printDate").textContent = `匯出日期：${today}`;
   document.getElementById("printMeta").textContent =
-    `${activeProf ? activeProf.name + " · " : ""}已選年份：${yearsText} · 期間：${rangeText} · 共 ${active.length} 堂 · 數據來源：課堂預約歷史`;
+    `${activeProf ? activeProf.name + " · " : ""}已選年份：${yearsText} · 期間：${rangeText} · 共 ${active.length} 堂 · 數據來源：課堂預約歷史及官方出席核對`;
 }
-
 function triggerPrint(mode) {
   updatePrintHeader();
   document.body.classList.remove("print-summary-only", "print-with-log");
   document.body.classList.add(mode === "full" ? "print-with-log" : "print-summary-only");
   printModalEl.classList.add("hidden");
-  // Scale monthly bar heights proportionally for print compactness if needed
   setTimeout(() => { window.print(); }, 80);
 }
-
-document.getElementById("btnOpenPrintModal").addEventListener("click", () => {
-  updatePrintHeader();
-  printModalEl.classList.remove("hidden");
-});
+document.getElementById("btnOpenPrintModal").addEventListener("click", () => { updatePrintHeader(); printModalEl.classList.remove("hidden"); });
 document.getElementById("btnClosePrintModal").addEventListener("click", () => printModalEl.classList.add("hidden"));
 printModalEl.addEventListener("click", e => { if (e.target === printModalEl) printModalEl.classList.add("hidden"); });
 document.getElementById("btnPrintSummary").addEventListener("click", () => triggerPrint("summary"));
 document.getElementById("btnPrintFull").addEventListener("click", () => triggerPrint("full"));
 window.addEventListener("beforeprint", updatePrintHeader);
-
 document.body.classList.add("print-summary-only");
-// Init
+
 loadProfile(activeProfileId);
 updatePrintHeader();
 </script>
